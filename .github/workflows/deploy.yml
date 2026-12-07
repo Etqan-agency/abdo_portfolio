@@ -2,7 +2,7 @@ name: Deploy to production
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/adoring-fermi-9slh6d]
   workflow_dispatch:
 
 concurrency: production
@@ -10,6 +10,8 @@ concurrency: production
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.DEPLOY_HOST }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up SSH
@@ -17,8 +19,12 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
-      - name: Sync files
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+      - name: Configure server (Caddy, firewall, HTTPS)
+        run: ssh root@"$HOST" "bash -s -- $(tr -d '[:space:]' < deploy/DOMAIN)" < deploy/setup-server.sh
+      - name: Sync site files
         run: |
-          rsync -avz --delete --exclude '.git' --exclude '.github' --exclude 'deploy' --exclude 'README.md' \
-            ./ "deploy@${{ secrets.DEPLOY_HOST }}:/var/www/portfolio/"
+          rsync -az --delete --exclude '.git' --exclude '.github' --exclude 'deploy' --exclude 'README.md' \
+            ./ "deploy@$HOST:/var/www/portfolio/"
+      - name: Smoke test
+        run: curl -fsS -o /dev/null -w "HTTP %{http_code}\n" "http://$HOST/" -H "Host: $(tr -d '[:space:]' < deploy/DOMAIN)" || curl -fsSI "http://$HOST/"

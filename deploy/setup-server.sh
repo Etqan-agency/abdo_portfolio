@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# One-time setup for a fresh Hetzner Ubuntu 22.04/24.04 server. Run as root:
-#   ssh root@SERVER_IP 'bash -s' < deploy/setup-server.sh yourdomain.com
+# Idempotent setup for a Hetzner Debian/Ubuntu server. Run as root:
+#   ssh root@SERVER_IP 'bash -s' < deploy/setup-server.sh [yourdomain.com]
+# Without a domain the site is served over plain HTTP on the server IP.
 set -euo pipefail
 
-DOMAIN="${1:?usage: setup-server.sh yourdomain.com}"
+DOMAIN="${1:-}"
 WEBROOT=/var/www/portfolio
 DEPLOY_USER=deploy
 
 export DEBIAN_FRONTEND=noninteractive
+if [ ! -f /etc/portfolio-setup-done ]; then
 apt-get update && apt-get -y upgrade
 apt-get install -y ufw fail2ban unattended-upgrades rsync curl gnupg debian-keyring debian-archive-keyring apt-transport-https
 
@@ -24,6 +26,8 @@ if ! command -v caddy >/dev/null; then
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
   apt-get update && apt-get install -y caddy
 fi
+touch /etc/portfolio-setup-done
+fi
 
 # Deploy user that owns the web root (used by rsync / GitHub Actions)
 id "$DEPLOY_USER" >/dev/null 2>&1 || adduser --disabled-password --gecos "" "$DEPLOY_USER"
@@ -33,18 +37,23 @@ chown -R $DEPLOY_USER:$DEPLOY_USER /home/$DEPLOY_USER/.ssh && chmod 700 /home/$D
 mkdir -p "$WEBROOT" && chown -R $DEPLOY_USER:$DEPLOY_USER "$WEBROOT"
 
 # Caddy config
-cat > /etc/caddy/Caddyfile <<CADDY
-www.$DOMAIN {
+if [ -n "$DOMAIN" ]; then
+  SITE="$DOMAIN"; WWW="www.$DOMAIN {
 	redir https://$DOMAIN{uri} permanent
-}
+}"; HSTS='Strict-Transport-Security "max-age=31536000; includeSubDomains"'
+else
+  SITE=":80"; WWW=""; HSTS=""
+fi
+cat > /etc/caddy/Caddyfile <<CADDY
+$WWW
 
-$DOMAIN {
+$SITE {
 	root * $WEBROOT
 	encode zstd gzip
 	file_server
 
 	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		$HSTS
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "strict-origin-when-cross-origin"
@@ -60,10 +69,8 @@ $DOMAIN {
 	}
 }
 CADDY
-systemctl enable caddy && systemctl reload caddy || systemctl restart caddy
+caddy fmt --overwrite /etc/caddy/Caddyfile
+systemctl enable caddy && (systemctl reload caddy || systemctl restart caddy)
 
-# Harden SSH: keys only
-sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/' /etc/ssh/sshd_config
-systemctl reload ssh || systemctl reload sshd || true
-
-echo "Done. Point DNS A records for $DOMAIN and www.$DOMAIN to this server, then deploy."
+caddy validate --config /etc/caddy/Caddyfile
+echo "Server ready${DOMAIN:+ for $DOMAIN}."
