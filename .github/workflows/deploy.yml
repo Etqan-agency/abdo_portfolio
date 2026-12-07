@@ -27,4 +27,7 @@ jobs:
           rsync -az --delete --exclude '.git' --exclude '.github' --exclude 'deploy' --exclude 'README.md' \
             ./ "deploy@$HOST:/var/www/portfolio/"
       - name: Smoke test
-        run: curl -fsS -o /dev/null -w "HTTP %{http_code}\n" "http://$HOST/" -H "Host: $(tr -d '[:space:]' < deploy/DOMAIN)" || curl -fsSI "http://$HOST/"
+        run: |
+          D=$(tr -d '[:space:]' < deploy/DOMAIN)
+          if [ -n "$D" ]; then curl -fsSI --resolve "$D:443:$HOST" "https://$D/" | head -1
+          else curl -fsSI "http://$HOST/" | head -1; fi
