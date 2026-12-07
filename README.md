@@ -23,6 +23,15 @@ The canonical URL, `og:url`, `og:image` and the JSON-LD block in `<head>` point 
 
 `ASSET_BASE` (top of the main `<script type="module">`) is `''`, so media loads from the local `assets/` folder. Missing media is hidden automatically, so a case never shows a broken image.
 
+## Production (Hetzner + Caddy)
+
+1. `./deploy/set-domain.sh yourdomain.com` and commit.
+2. DNS: A records for `@` and `www` → server IP.
+3. `ssh root@SERVER_IP 'bash -s' < deploy/setup-server.sh yourdomain.com` (once).
+4. `./deploy/deploy.sh SERVER_IP`, or push to `main` with the `DEPLOY_HOST` and `DEPLOY_SSH_KEY` repo secrets set.
+
+Caddy issues and renews the HTTPS certificate automatically.
+
 ## External dependencies (loaded from CDNs)
 
 - Three.js r160 via jsDelivr (the 3D case shelf)
