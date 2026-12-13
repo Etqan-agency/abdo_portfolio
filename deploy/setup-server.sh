@@ -73,4 +73,17 @@ caddy fmt --overwrite /etc/caddy/Caddyfile
 systemctl enable caddy && (systemctl reload caddy || systemctl restart caddy)
 
 caddy validate --config /etc/caddy/Caddyfile
+
+# If HTTPS is not working yet, restart Caddy so it retries the certificate now
+# instead of waiting out its backoff, then show what happened.
+if [ -n "$DOMAIN" ]; then
+  if ! curl -sf -o /dev/null --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/"; then
+    systemctl restart caddy
+    for i in $(seq 1 24); do
+      curl -sf -o /dev/null --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" && { echo "HTTPS OK"; break; }
+      sleep 5
+    done
+    journalctl -u caddy --since "-3 min" --no-pager | grep -iE "certificate|acme|error|challenge" | tail -25 || true
+  fi
+fi
 echo "Server ready${DOMAIN:+ for $DOMAIN}."
