@@ -67,8 +67,14 @@ services:
 YML
 
 cd "$APP"
-docker compose -f docker-compose.yml -f "$BASE/compose.override.yml" --env-file "$ENVF" \
-  up -d --build --wait --remove-orphans
+DC="docker compose -f docker-compose.yml -f $BASE/compose.override.yml --env-file $ENVF"
+if ! $DC up -d --build --wait --remove-orphans; then
+  echo "---- stack failed to become healthy; diagnostics ----"
+  $DC ps -a
+  $DC logs --tail 40 web
+  docker inspect --format '{{json .State.Health}}' portfolio-web-1 | head -c 2000; echo
+  exit 1
+fi
 docker image prune -f >/dev/null
 
 # Caddy site
