@@ -28,7 +28,7 @@ fi
 
 # Secrets: generated once, kept outside the checkout
 if [ ! -f "$ENVF" ]; then
-  umask 077
+  install -m 600 /dev/null "$ENVF"
   cat > "$ENVF" <<ENV
 NODE_ENV=production
 POSTGRES_USER=portfolio
@@ -59,6 +59,7 @@ set_real_ip_from 172.16.0.0/12;
 set_real_ip_from 127.0.0.1;
 real_ip_header   X-Forwarded-For;
 NGX
+chmod 644 "$BASE/real-ip.conf"   # read by nginx (uid 101) inside the container
 cat > "$BASE/compose.override.yml" <<YML
 services:
   web:
