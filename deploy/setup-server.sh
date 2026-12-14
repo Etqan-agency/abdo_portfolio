@@ -36,15 +36,20 @@ mkdir -p /home/$DEPLOY_USER/.ssh
 chown -R $DEPLOY_USER:$DEPLOY_USER /home/$DEPLOY_USER/.ssh && chmod 700 /home/$DEPLOY_USER/.ssh
 mkdir -p "$WEBROOT" && chown -R $DEPLOY_USER:$DEPLOY_USER "$WEBROOT"
 
-# Caddy config
+# Caddy config: one file per site in /etc/caddy/sites, so several sites can share the server
+mkdir -p /etc/caddy/sites
+cat > /etc/caddy/Caddyfile <<'CADDY'
+import /etc/caddy/sites/*.caddy
+CADDY
 if [ -n "$DOMAIN" ]; then
   SITE="$DOMAIN"; WWW="www.$DOMAIN {
 	redir https://$DOMAIN{uri} permanent
 }"; HSTS='Strict-Transport-Security "max-age=31536000; includeSubDomains"'
+  SITEFILE="/etc/caddy/sites/$DOMAIN.caddy"
 else
-  SITE=":80"; WWW=""; HSTS=""
+  SITE=":80"; WWW=""; HSTS=""; SITEFILE=/etc/caddy/sites/default.caddy
 fi
-cat > /etc/caddy/Caddyfile <<CADDY
+cat > "$SITEFILE" <<CADDY
 $WWW
 
 $SITE {
@@ -69,7 +74,7 @@ $SITE {
 	}
 }
 CADDY
-caddy fmt --overwrite /etc/caddy/Caddyfile
+for f in /etc/caddy/sites/*.caddy; do caddy fmt --overwrite "$f"; done
 systemctl enable caddy && (systemctl reload caddy || systemctl restart caddy)
 
 caddy validate --config /etc/caddy/Caddyfile

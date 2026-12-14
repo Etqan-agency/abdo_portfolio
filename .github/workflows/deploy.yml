@@ -26,8 +26,14 @@ jobs:
         run: |
           rsync -az --delete --exclude '.git' --exclude '.github' --exclude 'deploy' --exclude 'README.md' \
             ./ "deploy@$HOST:/var/www/portfolio/"
+      - name: Deploy islambadran.dev (second site on the same server)
+        timeout-minutes: 25
+        run: |
+          scp deploy/islambadran/install.sh root@"$HOST":/usr/local/sbin/islambadran-install
+          ssh root@"$HOST" "chmod 755 /usr/local/sbin/islambadran-install && /usr/local/sbin/islambadran-install islambadran.dev"
       - name: Smoke test
         run: |
           D=$(tr -d '[:space:]' < deploy/DOMAIN)
           if [ -n "$D" ]; then curl -fsSI --resolve "$D:443:$HOST" "https://$D/" | head -1
           else curl -fsSI "http://$HOST/" | head -1; fi
+          for i in $(seq 1 12); do curl -fsSI --resolve "islambadran.dev:443:$HOST" https://islambadran.dev/ | head -1 && break; sleep 5; done
