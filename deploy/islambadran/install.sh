@@ -69,7 +69,9 @@ YML
 
 cd "$APP"
 DC="docker compose -f docker-compose.yml -f $BASE/compose.override.yml --env-file $ENVF"
-if ! $DC up -d --build --wait --remove-orphans; then
+# A container stuck "unhealthy" from an earlier failed start keeps that state
+# until it is recreated, so retry once with a fresh web container.
+if ! $DC up -d --build --wait --remove-orphans && ! $DC up -d --force-recreate --wait web; then
   echo "---- stack failed to become healthy; diagnostics ----"
   $DC ps -a
   $DC logs --tail 40 web
