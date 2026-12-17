@@ -66,7 +66,7 @@ $SITE {
 	}
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=2592000"
-	@html path / /index.html
+	@html path / /index.html /admin.html /content.json
 	header @html Cache-Control "no-cache"
 
 	handle_errors {

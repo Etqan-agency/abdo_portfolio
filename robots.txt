@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://abdullah-basyoni.com/sitemap.xml
+Disallow: /admin.html
