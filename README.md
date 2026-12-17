@@ -1,11 +1,13 @@
 # Abdullah Basyoni — Portfolio
 
-A single-page, bilingual (English / Arabic, RTL) portfolio. No build step: open `index.html` or serve the folder with any static host.
+A single-page, bilingual (English / Arabic, RTL) portfolio. No build step: serve the folder with any static host. To preview locally run `python3 -m http.server` in the folder and open http://localhost:8000 (opening `index.html` straight from disk won't load `content.json`).
 
 ## Structure
 
 ```
-index.html                page, styles, scripts and all site content (EN + AR)
+index.html                page, styles and scripts
+content.json              all site content (EN + AR), loaded by index.html
+admin.html                content dashboard (edits content.json and uploads media through GitHub)
 assets/photo.jpg          hero + closing portrait
 assets/photo-ai-cut.webp  hover-reveal portrait (transparent, pre-aligned to photo.jpg)
 assets/favicon.png        browser tab icon
@@ -30,7 +32,13 @@ The canonical URL, `og:url`, `og:image` and the JSON-LD block in `<head>` point 
 
 ## Editing content
 
-All copy lives in `index.html`: the `DATA` object (hero, stats, story, approach, journey, cases), `SERVICES`, `BRANDS`, and the `T` dictionary for interface text in both languages.
+Open `/admin.html` on the live site. It edits every part of the site: hero, stats, story, journey, approach, case studies (with images, videos, PDFs, links), filters, services, brands, contact details and all interface text, in both languages. It can also upload media to `assets/uploads/` and replace the portrait, OG image, favicon and logo.
+
+The dashboard saves straight to this GitHub repo, so the first time it asks for a fine-grained GitHub token with **Contents: Read and write** on this repo only. The token stays in that browser's localStorage. Each save is a commit, so any old version can be restored from the repo history (or from a JSON backup downloaded in the dashboard).
+
+The live site updates after a save only if the host redeploys from this repo's branch (GitHub Pages, Netlify, Vercel, Cloudflare Pages, or a server that pulls on push).
+
+You can still edit `content.json` by hand. `admin.html` has `noindex` but is not password-protected by itself: without a valid token it can't change anything.
 
 ## Not included
 
