@@ -45,6 +45,13 @@ jobs:
         run: |
           scp deploy/dashboard/server.mjs root@"$HOST":/tmp/portfolio-dashboard-server.mjs
           ssh root@"$HOST" "bash -s -- '${{ github.ref_name }}' /tmp/portfolio-dashboard-server.mjs" < deploy/dashboard/install.sh
+      - name: Set dashboard login
+        env:
+          DASH_PW: ${{ secrets.DASHBOARD_PASSWORD }}
+        run: |
+          if [ -z "$DASH_PW" ]; then echo "::warning::No DASHBOARD_PASSWORD secret, login not set."; exit 0; fi
+          scp deploy/dashboard/set-login.sh root@"$HOST":/tmp/portfolio-dashboard-set-login.sh
+          printf '%s\n' "$DASH_PW" | ssh root@"$HOST" "bash /tmp/portfolio-dashboard-set-login.sh abdullah_admin; rc=\$?; rm -f /tmp/portfolio-dashboard-set-login.sh; exit \$rc"
       - name: Deploy islambadran.dev (second site on the same server)
         if: steps.changes.outputs.islambadran == 'true'
         timeout-minutes: 25
