@@ -296,15 +296,14 @@ kbd{font:11px ui-monospace,monospace;border:1px solid var(--line-2);border-radiu
 
 <script>
 /* =====================================================================
-   Portfolio dashboard. Reads and writes content.json in the GitHub repo
-   (Contents API, fine-grained token kept in this browser). Each publish is
-   one commit; the repo's deploy workflow puts it on the server.
+   Portfolio dashboard. Talks only to /api on this site (deploy/dashboard/
+   server.mjs), which checks the login and commits content.json and media to
+   the repo; the repo's deploy workflow then puts them on the server.
    ===================================================================== */
-const DEFAULT_REPO = 'etqan-agency/abdo_portfolio';
-const DEFAULT_BRANCH = 'claude/adoring-fermi-9slh6d';
-const LS_CFG = 'ab-admin', LS_DRAFT = 'ab-draft', LS_PREVIEW = 'ab-preview';
+const LS_DRAFT = 'ab-draft', LS_PREVIEW = 'ab-preview';
 
-let cfg = (()=>{ try{ return JSON.parse(localStorage.getItem(LS_CFG)) || {}; }catch(e){ return {}; } })();
+let me = null;
+try{ localStorage.removeItem('ab-admin'); }catch(e){} /* old token login */
 let content = null, original = '', sha = null, route = {page:'home'};
 let undoStack = [], redoStack = [], lastSnap = '';
 let previewOn = false, previewMobile = false, previewHash = '';
@@ -379,27 +378,25 @@ const confirmBox = (title, body, okLabel='تأكيد', danger=false) => modal(cl
   h('div',{class:'acts'}, btn('إلغاء',()=>close(false),'ghost'), btn(okLabel,()=>close(true), danger?'danger':'solid'))]);
 
 /* ---------------- GitHub ---------------- */
-const b64e = s => bytesToB64(new TextEncoder().encode(s));
-const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')), c=>c.charCodeAt(0)));
-function bytesToB64(b){ let r=''; for(let i=0;i<b.length;i+=0x8000) r += String.fromCharCode(...b.subarray(i,i+0x8000)); return btoa(r); }
-const enc = p => p.split('/').map(encodeURIComponent).join('/');
-async function gh(path, opts={}){
-  const r = await fetch(`https://api.github.com/repos/${cfg.repo}/${path}`, {
-    ...opts, cache:'no-store',
-    headers:{Authorization:'Bearer '+cfg.token, Accept:'application/vnd.github+json', ...(opts.body?{'Content-Type':'application/json'}:{})}
-  });
-  if(!r.ok){ let m = ''; try{ m = (await r.json()).message; }catch(e){} const err = new Error(m || ('HTTP '+r.status)); err.status = r.status; throw err; }
-  return r.status===204 ? null : r.json();
+async function api(path, opts={}){
+  const r = await fetch('/api/'+path, {credentials:'same-origin', cache:'no-store', ...opts,
+    headers:{...(opts.body && typeof opts.body==='string' ? {'Content-Type':'application/json'} : {}), ...(opts.headers||{})}});
+  let j = null; try{ j = await r.json(); }catch(e){}
+  if(!r.ok || !j){
+    const err = new Error(j?.error || (r.status>=500||!j ? 'السيرفر مش متاح دلوقتي' : 'HTTP '+r.status)); err.status = j ? r.status : 503;
+    if(r.status===401 && path!=='login' && content){ toast('انتهت الجلسة. سجّل دخول تاني، وتعديلاتك محفوظة.','bad'); saveDraft(); setTimeout(()=>gate(),1200); }
+    throw err;
+  }
+  return j;
 }
-const getFile = p => gh(`contents/${enc(p)}?ref=${encodeURIComponent(cfg.branch)}`);
-const putFile = (p, content64, message, fileSha) => gh(`contents/${enc(p)}`, {method:'PUT', body:JSON.stringify({message, content:content64, branch:cfg.branch, ...(fileSha?{sha:fileSha}:{})})});
-const delFile = (p, fileSha, message) => gh(`contents/${enc(p)}`, {method:'DELETE', body:JSON.stringify({message, sha:fileSha, branch:cfg.branch})});
+const putAsset = (p, blob) => api('files?path='+encodeURIComponent(p), {method:'PUT', body:blob, headers:{'Content-Type':'application/octet-stream'}});
+const delAsset = p => api('files?path='+encodeURIComponent(p), {method:'DELETE'});
 
 function cleanName(name){ const m = name.toLowerCase().match(/^(.*?)(\.[a-z0-9]+)?$/); return (m[1].normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'file') + (m[2]||''); }
 async function uploadFile(file, dir='assets/uploads'){
   if(file.size > 45*1024*1024) throw new Error('الملف أكبر من 45MB. صغّر حجمه وجرب تاني.');
   const path = `${dir}/${Date.now().toString(36)}-${cleanName(file.name)}`;
-  await putFile(path, bytesToB64(new Uint8Array(await file.arrayBuffer())), 'Upload '+file.name+' from dashboard');
+  await putAsset(path, file);
   BLOBS[path] = URL.createObjectURL(file); uploadsCache = null;
   return path;
 }
@@ -514,9 +511,8 @@ function SEL(obj, key, label, options, o={}){
 /* media path field with preview, upload and library pick */
 const isImg = p => /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(p||'');
 const isVid = p => /\.(mp4|webm|mov)$/i.test(p||'');
-const rawUrl = p => /^https?:/.test(p) ? p : `https://raw.githubusercontent.com/${cfg.repo}/${encodeURIComponent(cfg.branch).replace(/%2F/g,'/')}/${p}`;
 const BLOBS = {};
-function setPreview(img, p){ if(BLOBS[p]){ img.src = BLOBS[p]; return; } img.onerror = () => { img.onerror = null; img.src = rawUrl(p); }; img.src = /^https?:/.test(p) ? p : p.replace(/^\/+/,''); }
+function setPreview(img, p){ if(BLOBS[p]){ img.src = BLOBS[p]; return; } img.onerror = () => { img.onerror = null; img.removeAttribute('src'); }; img.src = /^https?:/.test(p) ? p : p.replace(/^\/+/,''); }
 function thumbFor(p, contain){
   const t = h('div',{class:'thumb'+(contain?' contain':'')});
   if(isImg(p)){ const i = h('img',{alt:'',loading:'lazy'}); setPreview(i,p); t.append(i); }
@@ -592,7 +588,7 @@ function knownMedia(){
 let uploadsCache = null;
 async function listUploads(force){
   if(uploadsCache && !force) return uploadsCache;
-  try{ uploadsCache = (await getFile('assets/uploads')).filter(x=>x.type==='file').map(x=>({path:x.path, sha:x.sha, size:x.size})).reverse(); }
+  try{ uploadsCache = (await api('files')).files; }
   catch(e){ if(e.status===404) uploadsCache = []; else throw e; }
   return uploadsCache;
 }
@@ -663,15 +659,15 @@ async function publish(){
   setLive('busy','جاري النشر…');
   try{
     const body = JSON.stringify(cleaned(), null, 2) + '\n';
-    const r = await putFile('content.json', b64e(body), msgIn.value.trim() || ('Update '+areas.map(a=>a.k).join(', ')+' from dashboard'), sha);
-    sha = r.content.sha; original = snap(); localStorage.removeItem(LS_DRAFT);
+    const r = await api('content', {method:'PUT', body:JSON.stringify({content:JSON.parse(body), version:sha, message:msgIn.value.trim() || ('Update '+areas.map(a=>a.k).join(', ')+' from dashboard')})});
+    sha = r.version; original = snap(); localStorage.removeItem(LS_DRAFT);
     toast('اتنشر. بنستنى السيرفر يحدّث الموقع…','ok');
     commitsCache = null; refreshChrome(); render();
     watchLive(body);
   }catch(e){
     setLive('bad','النشر فشل');
-    if(e.status===409 || /does not match/.test(e.message)) toast('المحتوى اتعدّل من مكان تاني بعد ما فتحت اللوحة. نزّل نسخة احتياطية من الإعدادات، وبعدين اعمل إعادة تحميل.','bad');
-    else if(e.status===401||e.status===403) toast('المفتاح مالوش صلاحية كتابة أو انتهى. حدّثه من الإعدادات.','bad');
+    if(e.status===409) toast('المحتوى اتعدّل من مكان تاني بعد ما فتحت اللوحة. نزّل نسخة احتياطية من الإعدادات، وبعدين اعمل إعادة تحميل.','bad');
+    else if(e.status===401) {}
     else toast('النشر فشل: '+e.message,'bad');
   }
 }
@@ -709,7 +705,7 @@ function shell(){
   const side = h('aside',{class:'side', id:'side'},
     h('div',{class:'brand'}, h('span',{class:'mark'},'AB'), h('div',{}, h('b',{},'عبدالله بسيوني'), h('small',{},'لوحة التحكم'))),
     NAV.map(([g,items])=>h('nav',{class:'navg'}, g ? h('span',{},g) : null, items.map(([p,l,ic])=>h('button',{type:'button', class:'nl', 'data-p':p, onclick:()=>go(p)}, ico(ic), l)))),
-    h('div',{class:'side-foot'}, h('div',{}, 'الفرع: ', h('span',{class:'ltr',style:'display:inline-block'}, cfg.branch)), h('a',{href:'./', target:'_blank', rel:'noopener'}, 'فتح الموقع ↗')));
+    h('div',{class:'side-foot'}, h('div',{}, 'مسجّل باسم ', h('b',{style:'color:var(--paper-2);font-weight:500'}, me||'')), h('a',{href:'./', target:'_blank', rel:'noopener'}, 'فتح الموقع ↗')));
   const top = h('header',{class:'top'},
     btn('القائمة',()=>document.getElementById('side').classList.toggle('on'),'icon ghost menu-btn','menu'),
     h('div',{class:'crumbs', id:'crumbs'}),
@@ -740,8 +736,8 @@ PAGES.home = () => {
   const D = content.DATA, issues = validate();
   const hour = new Date().getHours(), greet = hour<12 ? 'صباح الخير' : 'مساء الخير';
   const log = h('ul',{class:'log'}, h('li',{class:'muted'},'جاري التحميل…'));
-  (commitsCache ? Promise.resolve(commitsCache) : gh(`commits?path=content.json&sha=${encodeURIComponent(cfg.branch)}&per_page=6`).then(c=>commitsCache=c))
-    .then(cs=>log.replaceChildren(...cs.map(c=>h('li',{}, h('span',{}, c.commit.message.split('\n')[0]), h('time',{}, new Date(c.commit.author.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}))))))
+  (commitsCache ? Promise.resolve(commitsCache) : api('history').then(c=>commitsCache=c.commits))
+    .then(cs=>log.replaceChildren(...cs.map(c=>h('li',{}, h('span',{}, c.message), h('time',{}, new Date(c.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}))))))
     .catch(()=>log.replaceChildren(h('li',{class:'muted'},'مش قادر أجيب سجل التعديلات.')));
   const stat = (n, l, p) => h('button',{type:'button',class:'stat', onclick:()=>go(p)}, h('b',{},n), h('span',{},l));
   const qa = (ic, t, s, fn) => h('button',{type:'button', onclick:fn}, ico(ic), h('div',{}, h('b',{},t), h('small',{},s)));
@@ -1007,7 +1003,7 @@ PAGES.media = () => {
           btn('نسخ المسار',async()=>{ try{ await navigator.clipboard.writeText(x.path); toast('اتنسخ المسار'); }catch(e){ toast(x.path); } },'sm icon','copy'),
           btn('حذف',async()=>{ if(used.has(x.path)) return toast('الملف ده مستخدم في المحتوى. شيله من مكانه الأول.','bad');
             if(!await confirmBox('حذف الملف نهائيًا؟', x.path, 'حذف', true)) return;
-            try{ await delFile(x.path, x.sha, 'Delete '+x.path+' from dashboard'); uploadsCache = uploadsCache.filter(y=>y.path!==x.path); draw(); toast('اتمسح','ok'); }catch(e){ toast('فشل: '+e.message,'bad'); } },'sm icon danger','trash')));
+            try{ await delAsset(x.path); uploadsCache = uploadsCache.filter(y=>y.path!==x.path); draw(); toast('اتمسح','ok'); }catch(e){ toast('فشل: '+e.message,'bad'); } },'sm icon danger','trash')));
         return h('div',{class:'mcard'}, pv, h('div',{class:'bd'}, h('div',{class:'path',title:x.path}, x.path.split('/').pop()), h('div',{style:'display:flex;justify-content:space-between;font-size:11px'}, h('span',{class:'muted'},fmt(x.size)), used.has(x.path) ? h('span',{class:'tag b'},'مستخدم') : h('span',{class:'tag'},'غير مستخدم'))));
       }) : [h('div',{class:'empty',style:'grid-column:1/-1'},'لسه مفيش ملفات مرفوعة.')]));
     }catch(e){ grid.replaceChildren(h('p',{class:'muted'},'خطأ: '+e.message)); }
@@ -1025,7 +1021,7 @@ PAGES.media = () => {
     const fi = h('input',{type:'file',accept:'image/*',hidden:true});
     let th = thumbFor(p);
     fi.onchange = async()=>{ const f=fi.files[0]; fi.value=''; if(!f) return; if(!await confirmBox('استبدال '+l+'؟', 'الصورة الحالية هتتغير على الموقع.', 'استبدال')) return;
-      try{ let old=null; try{ old=(await getFile(p)).sha; }catch(e){} await putFile(p, bytesToB64(new Uint8Array(await f.arrayBuffer())), 'Replace '+p+' from dashboard', old); const n = h('div',{class:'thumb'}, h('img',{src:URL.createObjectURL(f),alt:''})); th.replaceWith(n); th=n; toast('اتغيرت','ok'); }
+      try{ await putAsset(p, f); const n = h('div',{class:'thumb'}, h('img',{src:URL.createObjectURL(f),alt:''})); th.replaceWith(n); th=n; toast('اتغيرت','ok'); }
       catch(e){ toast('فشل: '+e.message,'bad'); } };
     return h('div',{class:'media',style:'padding:10px 0;border-bottom:1px solid var(--line)'}, th, h('div',{style:'flex:1;min-width:0'}, h('b',{style:'font-weight:500'},l), h('div',{class:'muted',style:'font-size:12px'}, d)), btn('استبدال',()=>fi.click(),'sm','upload'), fi);
   }));
@@ -1037,17 +1033,16 @@ PAGES.settings = () => {
     try{ const j = JSON.parse(await fi.files[0].text()); if(!j.DATA||!j.T||!j.SERVICES) throw new Error('ده مش ملف محتوى صحيح'); flushSnap(); content = j; changed(); render(); toast('اتحمّلت النسخة. راجعها ودوس "نشر".','ok'); }
     catch(e){ toast('فشل: '+e.message,'bad'); } fi.value=''; }});
   return [pageHead('النظام','الإعدادات'),
-    card('النسخ الاحتياطي','نزّل نسخة قبل أي تعديل كبير. وكل نشر بيتسجل على GitHub، فتقدر ترجع لأي نسخة قديمة.',
+    card('النسخ الاحتياطي','نزّل نسخة قبل أي تعديل كبير. وكل نشر بيتسجل كنسخة، فتقدر ترجع لأي نسخة قديمة.',
       h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},
         btn('تنزيل نسخة',()=>{ const a = h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(cleaned(),null,2)],{type:'application/json'})), download:'portfolio-content-'+new Date().toISOString().slice(0,10)+'.json'}); a.click(); },'','download'),
-        btn('استرجاع نسخة',()=>fi.click(),'','upload'), fi,
-        h('a',{class:'btn ghost', href:`https://github.com/${cfg.repo}/commits/${cfg.branch}/content.json`, target:'_blank', rel:'noopener'}, ico('ext'), 'سجل التعديلات على GitHub'))),
+        btn('استرجاع نسخة',()=>fi.click(),'','upload'), fi)),
     card('المحتوى', null, h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},
-      btn('إعادة تحميل من GitHub',async()=>{ if(isDirty() && !await confirmBox('إعادة التحميل؟','التعديلات اللي مش منشورة هتضيع.','إعادة التحميل',true)) return; localStorage.removeItem(LS_DRAFT); await load(true); render(); toast('اتحمّل','ok'); },'','refresh'),
+      btn('إعادة تحميل المحتوى',async()=>{ if(isDirty() && !await confirmBox('إعادة التحميل؟','التعديلات اللي مش منشورة هتضيع.','إعادة التحميل',true)) return; localStorage.removeItem(LS_DRAFT); await load(true); render(); toast('اتحمّل','ok'); },'','refresh'),
       btn('إلغاء كل التعديلات',async()=>{ if(!isDirty()) return toast('مفيش تعديلات'); if(!await confirmBox('إلغاء التعديلات؟','هترجع لآخر نسخة منشورة.','إلغاء التعديلات',true)) return; flushSnap(); undoStack.push(lastSnap); content = JSON.parse(original); lastSnap = original; saveDraft(); render(); pushPreview(); },'danger','undo'))),
-    card('الاتصال بـ GitHub', null,
-      h('dl',{style:'display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px'}, h('dt',{class:'muted'},'الريبو'), h('dd',{class:'ltr',style:'margin:0'},cfg.repo), h('dt',{class:'muted'},'الفرع'), h('dd',{class:'ltr',style:'margin:0'},cfg.branch)),
-      btn('تسجيل الخروج',async()=>{ if(isDirty() && !await confirmBox('تسجيل الخروج؟','التعديلات اللي مش منشورة هتفضل محفوظة على الجهاز ده.','خروج')) return; localStorage.removeItem(LS_CFG); location.reload(); },'danger','logout')),
+    card('الحساب', null,
+      h('p',{class:'muted',style:'margin:0 0 14px'}, 'مسجّل دخول باسم ', h('b',{style:'color:var(--paper)'}, me||''), '. الجلسة بتفضل مفتوحة 30 يوم على الجهاز ده.'),
+      btn('تسجيل الخروج',logout,'danger','logout')),
     card('اختصارات', null, h('p',{class:'muted',style:'margin:0'}, h('kbd',{},'Ctrl'),' + ',h('kbd',{},'S'),' نشر · ',h('kbd',{},'Ctrl'),' + ',h('kbd',{},'Z'),' تراجع · ',h('kbd',{},'Ctrl'),' + ',h('kbd',{},'Shift'),' + ',h('kbd',{},'Z'),' إعادة · ',h('kbd',{},'Enter'),' سطر جديد في القوائم'))];
 };
 
@@ -1064,37 +1059,40 @@ function render(){
 }
 
 /* ---------------- boot ---------------- */
-async function load(fresh){
-  const f = await getFile('content.json');
-  sha = f.sha; const c = JSON.parse(b64d(f.content));
+async function load(){
+  const r = await api('content');
+  sha = r.version; const c = r.content;
   for(const k of ['sub','story_lead','approach_lead']) for(const l of ['en','ar']) delete c.T[l][k];
   content = c; original = snap(); lastSnap = original; undoStack = []; redoStack = [];
 }
+async function logout(){
+  if(isDirty() && !await confirmBox('تسجيل الخروج؟','التعديلات اللي مش منشورة هتفضل محفوظة على الجهاز ده، وتقدر تكمّلها لما تدخل تاني.','خروج')) return;
+  saveDraft(); try{ await api('logout',{method:'POST'}); }catch(e){}
+  content = null; me = null; gate();
+}
 function gate(msg){
-  const tok = h('input',{class:'in ltr', type:'password', autocomplete:'off', placeholder:'github_pat_…'});
-  const repo = h('input',{class:'in ltr', type:'text', value:cfg.repo||DEFAULT_REPO});
-  const branch = h('input',{class:'in ltr', type:'text', value:cfg.branch||DEFAULT_BRANCH});
-  const go2 = async () => {
-    if(!tok.value.trim()) return tok.focus();
-    cfg = {token:tok.value.trim(), repo:repo.value.trim()||DEFAULT_REPO, branch:branch.value.trim()||DEFAULT_BRANCH};
-    localStorage.setItem(LS_CFG, JSON.stringify(cfg)); boot();
-  };
-  tok.addEventListener('keydown',e=>{ if(e.key==='Enter') go2(); });
+  togglePreview(false);
+  const user = h('input',{class:'in ltr', type:'text', autocomplete:'username', name:'username', autocapitalize:'none', spellcheck:'false', required:true});
+  const pass = h('input',{class:'in ltr', type:'password', autocomplete:'current-password', name:'password', required:true});
+  const err = h('div',{class:'banner', role:'alert', style:'border-color:rgba(235,111,111,.5);background:rgba(235,111,111,.08)', hidden:!msg}, h('p',{}, msg||''));
+  const submit = h('button',{type:'submit', class:'btn solid', style:'width:100%;height:46px;margin-top:6px'}, 'دخول');
+  const form = h('form',{onsubmit:async e=>{
+    e.preventDefault(); submit.disabled = true; submit.textContent = 'جاري الدخول…'; err.hidden = true;
+    try{ const r = await api('login',{method:'POST', body:JSON.stringify({username:user.value.trim(), password:pass.value})}); me = r.user; await boot(); }
+    catch(x){ err.firstChild.textContent = x.status===401 ? 'اسم المستخدم أو كلمة المرور غلط.' : x.status===429 ? 'محاولات كتير غلط. استنى ربع ساعة وجرب تاني.' : x.status===503 && /configured/.test(x.message) ? 'الدخول لسه ما اتظبطش على السيرفر.' : 'مش قادر أوصل للسيرفر. جرب كمان شوية.';
+      err.hidden = false; submit.disabled = false; submit.textContent = 'دخول'; pass.select(); }
+  }},
+    h('div',{class:'fld'}, h('label',{class:'fl'},'اسم المستخدم'), user),
+    h('div',{class:'fld'}, h('label',{class:'fl'},'كلمة المرور'), pass), submit);
   document.getElementById('root').replaceChildren(h('div',{class:'gate'}, h('div',{class:'gate-card'},
-    h('span',{class:'mark'},'AB'), h('h1',{},'لوحة التحكم'), h('p',{},'عشان اللوحة تقدر تحفظ على الموقع، محتاجة مفتاح GitHub مرة واحدة على الجهاز ده.'),
-    msg ? h('div',{class:'banner',style:'border-color:rgba(235,111,111,.5);background:rgba(235,111,111,.08)'}, h('p',{},msg)) : null,
-    h('ol',{}, h('li',{}, 'افتح ', h('a',{href:'https://github.com/settings/personal-access-tokens/new', target:'_blank', rel:'noopener'},'صفحة إنشاء مفتاح جديد'), '.'),
-      h('li',{}, 'في Repository access اختار ', h('span',{class:'ltr',style:'display:inline-block'}, DEFAULT_REPO), ' بس.'),
-      h('li',{}, 'في Permissions → Contents اختار ', h('b',{},'Read and write'), '.'), h('li',{}, 'دوس Generate وانسخ المفتاح هنا.')),
-    h('div',{class:'fld'}, h('label',{class:'fl'},'مفتاح GitHub'), tok),
-    h('details',{class:'adv'}, h('summary',{},'إعدادات متقدمة'), h('div',{class:'grid2'}, h('div',{class:'fld'}, h('label',{class:'fl'},'الريبو'), repo), h('div',{class:'fld'}, h('label',{class:'fl'},'الفرع'), branch))),
-    btn('دخول',go2,'solid'), h('p',{class:'hint',style:'margin-top:16px'},'المفتاح بيتخزن في المتصفح ده بس، ومش بيتبعت لأي مكان غير GitHub.'))));
-  setTimeout(()=>tok.focus(),50);
+    h('span',{class:'mark'},'AB'), h('h1',{},'لوحة التحكم'), h('p',{},'سجّل دخولك عشان تعدّل محتوى الموقع.'), err, form)));
+  setTimeout(()=>(user.value ? pass : user).focus(),50);
 }
 async function boot(){
-  if(!cfg.token) return gate();
+  try{ if(!me) me = (await api('session')).user; }
+  catch(e){ return gate(e.status===401 ? '' : 'مش قادر أوصل للسيرفر. جرب كمان شوية.'); }
   try{ await load(); }
-  catch(e){ return gate(e.status===401 ? 'المفتاح غلط أو انتهى. اعمل مفتاح جديد.' : e.status===404 ? 'مش لاقي الريبو أو الملف. اتأكد إن المفتاح ليه صلاحية على الريبو ده.' : 'مش قادر أوصل لـ GitHub: '+e.message); }
+  catch(e){ return e.status===401 ? gate() : gate('مش قادر أحمّل المحتوى: '+e.message); }
   shell();
   try{
     const d = JSON.parse(localStorage.getItem(LS_DRAFT)||'null');

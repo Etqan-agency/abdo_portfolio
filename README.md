@@ -41,13 +41,16 @@ it configures the server with `deploy/setup-server.sh` (idempotent: Caddy, firew
 
 ## Editing content
 
-Open `/admin.html` on the live site. It has a live preview of unsaved edits (`index.html?preview` reads the draft from the same browser), undo/redo, drafts that survive a closed tab, content checks before publishing, and a publish summary. It edits every part of the site: hero, stats, story, journey, approach, case studies (with images, videos, PDFs, links), filters, services, brands, contact details and all interface text, in both languages. It can also upload media to `assets/uploads/` and replace the portrait, OG image, favicon and logo.
+Open `/dashboard` on the live site and sign in with the dashboard username and password. It edits every part of the site (hero, stats, story, journey, approach, case studies with their media, filters, services, brands, contact details and all interface text, in both languages), uploads media, and has a live preview of unsaved edits (`index.html?preview` reads the draft from the same browser), undo/redo, drafts that survive a closed tab, content checks and a publish summary.
 
-The dashboard saves straight to this GitHub repo, so the first time it asks for a fine-grained GitHub token with **Contents: Read and write** on this repo only. The token stays in that browser's localStorage. Each save is a commit, so any old version can be restored from the repo history (or from a JSON backup downloaded in the dashboard).
+How saving works: `dashboard.html` talks only to `/api/*`, which Caddy proxies to a small Node service on the server (`deploy/dashboard/server.mjs`, no dependencies). The service checks the login, keeps a git checkout of this repo, and commits and pushes `content.json` and files under `assets/` with its own deploy key. The push triggers the deploy workflow, which syncs the site. Nobody needs a GitHub token in the browser.
 
-The live site updates after a save only if the host redeploys from this repo's branch (GitHub Pages, Netlify, Vercel, Cloudflare Pages, or a server that pulls on push).
+Server setup is done by `deploy/dashboard/install.sh`, which the deploy workflow runs on every push. Once, by hand:
 
-You can still edit `content.json` by hand. `admin.html` has `noindex` but is not password-protected by itself: without a valid token it can't change anything.
+1. Add the public key the install step prints (`/var/lib/portfolio-dashboard/.ssh/id_ed25519.pub`) to this repo as a deploy key **with write access**, then redeploy.
+2. Set the login on the server: `portfolio-dashboard-passwd <username>` (asks for the password; at least 10 characters).
+
+Secrets live only in `/etc/portfolio-dashboard.env` on the server. Logins are rate-limited and the session cookie is HttpOnly, Secure and SameSite=Strict. You can still edit `content.json` by hand.
 
 ## Not included
 

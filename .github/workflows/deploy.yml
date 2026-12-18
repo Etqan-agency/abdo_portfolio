@@ -41,6 +41,10 @@ jobs:
         run: |
           rsync -az --delete --exclude '.git' --exclude '.github' --exclude 'deploy' --exclude 'README.md' \
             ./ "deploy@$HOST:/var/www/portfolio/"
+      - name: Install dashboard API
+        run: |
+          scp deploy/dashboard/server.mjs root@"$HOST":/tmp/portfolio-dashboard-server.mjs
+          ssh root@"$HOST" "bash -s -- '${{ github.ref_name }}' /tmp/portfolio-dashboard-server.mjs" < deploy/dashboard/install.sh
       - name: Deploy islambadran.dev (second site on the same server)
         if: steps.changes.outputs.islambadran == 'true'
         timeout-minutes: 25

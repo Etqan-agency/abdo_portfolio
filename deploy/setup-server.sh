@@ -64,9 +64,16 @@ $SITE {
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
 	}
+	# Dashboard: pretty URL, old URL redirects, API goes to the local service
+	redir /admin.html /dashboard 301
+	rewrite /dashboard /dashboard.html
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=2592000"
-	@html path / /index.html /admin.html /content.json
+	@html path / /index.html /dashboard /dashboard.html /content.json
 	header @html Cache-Control "no-cache"
 
 	handle_errors {
