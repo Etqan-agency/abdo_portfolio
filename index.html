@@ -535,7 +535,11 @@ let THREE, RoomEnvironment;
 const ASSET_BASE = '';
 
 /* All site content lives in content.json (edited from admin.html). */
-const CONTENT = await fetch('content.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+/* ?preview shows the dashboard's unsaved draft (same browser only). */
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+let CONTENT = null;
+if(PREVIEW){ try{ CONTENT = JSON.parse(localStorage.getItem('ab-preview')); }catch(e){} }
+CONTENT ||= await fetch('content.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 const {DATA, SERVICES, BRANDS, BRAND_CASE, T, FILTERS, CONTACT} = CONTENT;
 for(const l of ['en','ar']){ T[l].sub = DATA.hero['sub_'+l]; T[l].story_lead = DATA.story['lead_'+l]; T[l].approach_lead = DATA.approach['lead_'+l]; }
 
@@ -631,8 +635,8 @@ function renderCase(c){
     <dl class="cs-facts">${facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
     ${c.about_en?`<div class="cs-sec"><h3>${esc(tr('c_about'))}</h3><p>${esc(pick(c,'about'))}</p></div>`:''}
     <div class="cs-two"><div><h3>${esc(tr('c_challenge'))}</h3><p>${esc(pick(c,'challenge'))}</p></div><div><h3>${esc(tr('c_did'))}</h3><p>${esc(pick(c,'solution'))}</p></div></div>
-    <div class="cs-sec"><h3>${esc(tr('c_results'))}</h3><ul class="cs-results">${(c['results_'+lang]||c.results_en||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
-    <div class="cs-sec"><h3>${esc(tr('c_services'))}</h3><ul class="cs-tags">${(c['services_'+lang]||c.services_en||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+    ${(c.results_en||[]).length?`<div class="cs-sec"><h3>${esc(tr('c_results'))}</h3><ul class="cs-results">${(c['results_'+lang]||c.results_en||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+    ${(c.services_en||[]).length?`<div class="cs-sec"><h3>${esc(tr('c_services'))}</h3><ul class="cs-tags">${(c['services_'+lang]||c.services_en||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:''}
     ${media?`<div class="cs-sec cs-media"><h3>${esc(tr('c_work'))}</h3><div class="cs-gallery">${media}</div></div>`:''}
     ${subs?`<div class="cs-sec"><h3>${esc(tr('c_sub'))}</h3>${subs}</div>`:''}
     ${docs?`<div class="cs-sec"><h3>${esc(tr('c_docs'))}</h3><ul class="cs-links">${docs}</ul></div>`:''}

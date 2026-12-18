@@ -41,7 +41,7 @@ it configures the server with `deploy/setup-server.sh` (idempotent: Caddy, firew
 
 ## Editing content
 
-Open `/admin.html` on the live site. It edits every part of the site: hero, stats, story, journey, approach, case studies (with images, videos, PDFs, links), filters, services, brands, contact details and all interface text, in both languages. It can also upload media to `assets/uploads/` and replace the portrait, OG image, favicon and logo.
+Open `/admin.html` on the live site. It has a live preview of unsaved edits (`index.html?preview` reads the draft from the same browser), undo/redo, drafts that survive a closed tab, content checks before publishing, and a publish summary. It edits every part of the site: hero, stats, story, journey, approach, case studies (with images, videos, PDFs, links), filters, services, brands, contact details and all interface text, in both languages. It can also upload media to `assets/uploads/` and replace the portrait, OG image, favicon and logo.
 
 The dashboard saves straight to this GitHub repo, so the first time it asks for a fine-grained GitHub token with **Contents: Read and write** on this repo only. The token stays in that browser's localStorage. Each save is a commit, so any old version can be restored from the repo history (or from a JSON backup downloaded in the dashboard).
 
