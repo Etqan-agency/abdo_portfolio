@@ -33,7 +33,7 @@ chown -R "$SVC_USER:$SVC_USER" "$HOME_DIR"
 
 # Config (secrets live only here)
 if [ ! -f "$ENVF" ]; then
-  umask 077
+  install -m 600 /dev/null "$ENVF"
   cat > "$ENVF" <<EOF
 PORT=8787
 REPO_DIR=$HOME_DIR/repo
@@ -44,7 +44,7 @@ ADMIN_PASSWORD_HASH=
 GIT_SSH_COMMAND=ssh -i $HOME_DIR/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME_DIR/.ssh/known_hosts
 EOF
 fi
-sed -i "s/^BRANCH=.*/BRANCH=$BRANCH/" "$ENVF"
+sed -i "s|^BRANCH=.*|BRANCH=$BRANCH|" "$ENVF"
 chown root:"$SVC_USER" "$ENVF"; chmod 640 "$ENVF"
 
 # Checkout the service works in
