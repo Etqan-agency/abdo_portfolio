@@ -14,6 +14,21 @@ jobs:
       HOST: ${{ secrets.DEPLOY_HOST }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decide whether islambadran.dev needs a redeploy
+        id: changes
+        run: |
+          # That site updates itself from its own repo every 10 minutes; only rerun
+          # its installer here when the installer or this workflow changed, so a
+          # dashboard save (content.json, uploads) deploys in about a minute.
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" != push ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null \
+             || git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qE '^(deploy/islambadran/|\.github/workflows/deploy\.yml$)'; then
+            echo "islambadran=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "islambadran=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Set up SSH
         run: |
           mkdir -p ~/.ssh
@@ -27,6 +42,7 @@ jobs:
           rsync -az --delete --exclude '.git' --exclude '.github' --exclude 'deploy' --exclude 'README.md' \
             ./ "deploy@$HOST:/var/www/portfolio/"
       - name: Deploy islambadran.dev (second site on the same server)
+        if: steps.changes.outputs.islambadran == 'true'
         timeout-minutes: 25
         run: |
           scp deploy/islambadran/install.sh root@"$HOST":/usr/local/sbin/islambadran-install
@@ -36,4 +52,4 @@ jobs:
           D=$(tr -d '[:space:]' < deploy/DOMAIN)
           if [ -n "$D" ]; then curl -fsSI --resolve "$D:443:$HOST" "https://$D/" | head -1
           else curl -fsSI "http://$HOST/" | head -1; fi
-          for i in $(seq 1 12); do curl -fsSI --resolve "islambadran.dev:443:$HOST" https://islambadran.dev/ | head -1 && break; sleep 5; done
+          curl -fsSI --resolve "islambadran.dev:443:$HOST" https://islambadran.dev/ | head -1 || true

@@ -103,7 +103,7 @@ textarea{resize:vertical;min-height:38px}
   <div class="f"><label for="tok">GitHub Token</label><input id="tok" type="password" dir="ltr" autocomplete="off"></div>
   <div class="pair">
     <div class="f"><label for="repo">الريبو (owner/name)</label><input id="repo" type="text" dir="ltr" value="etqan-agency/abdo_portfolio"></div>
-    <div class="f"><label for="branch">الفرع (Branch)</label><input id="branch" type="text" dir="ltr" value="main"></div>
+    <div class="f"><label for="branch">الفرع (Branch)</label><input id="branch" type="text" dir="ltr" value="claude/adoring-fermi-9slh6d"></div>
   </div>
   <button class="btn p" id="loginBtn" type="button">دخول</button>
   <p class="hint" style="margin-top:14px">المفتاح بيتخزن في المتصفح ده بس، ومش بيتبعت لأي مكان غير GitHub.</p>
@@ -437,7 +437,7 @@ async function start(){
 document.getElementById('saveBtn').onclick = save;
 document.addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey) && e.key==='s'){ e.preventDefault(); if(dirty) save(); } });
 document.getElementById('loginBtn').onclick = () => {
-  cfg = {token:document.getElementById('tok').value.trim(), repo:document.getElementById('repo').value.trim(), branch:document.getElementById('branch').value.trim()||'main'};
+  cfg = {token:document.getElementById('tok').value.trim(), repo:document.getElementById('repo').value.trim(), branch:document.getElementById('branch').value.trim()||'claude/adoring-fermi-9slh6d'};
   if(!cfg.token||!cfg.repo) return toast('اكتب المفتاح واسم الريبو','bad');
   localStorage.setItem(LS, JSON.stringify(cfg)); start();
 };
