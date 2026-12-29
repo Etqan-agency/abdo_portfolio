@@ -1199,7 +1199,7 @@ PAGES.contact = () => { const C = content.CONTACT; return [
   pageHead('الخدمات والتواصل','التواصل','بتظهر في قسم التواصل وأزرار الواتساب والبريد في كل الموقع.'),
   card('البريد وواتساب', null, F(C,'email','البريد الإلكتروني',{dir:'ltr',long:false,type:'email'}),
     h('div',{class:'grid2'}, F(C,'whatsapp','رقم واتساب',{dir:'ltr',long:false,hint:'بكود الدولة من غير + ولا مسافات: 201095895224'}), F(C,'whatsapp_display','الرقم زي ما يظهر',{dir:'ltr',long:false,ph:'+20 109 589 5224'}))),
-  card('السوشيال ميديا', 'سيب الخانة فاضية عشان الأيقونة تختفي.', h('div',{class:'grid2'}, ...['linkedin','instagram','facebook','tiktok'].map(k=>F(C,k,k[0].toUpperCase()+k.slice(1),{dir:'ltr',long:false,ph:'https://'})))),
+  card('السوشيال ميديا', 'سيب الخانة فاضية عشان الأيقونة تختفي.', h('div',{class:'grid2'}, ...['linkedin','instagram','facebook','tiktok','youtube'].map(k=>F(C,k,k==='youtube'?'YouTube':k[0].toUpperCase()+k.slice(1),{dir:'ltr',long:false,ph:'https://'})))),
   card('نصوص قسم التواصل', null, P(TP('contact_title'),'v','العنوان',{long:true}), P(TP('contact_sub'),'v','النص',{long:true,rows:3}), P(TP('loc'),'v','المكان'), P(TP('wa_btn'),'v','زر واتساب'), P(TP('mail_btn'),'v','زر البريد'))
 ]; };
 

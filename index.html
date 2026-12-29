@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" translate="no">
 
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abdullah Basyoni | Digital Marketing &amp; Content Strategy</title>
   <meta name="description"
@@ -29,7 +30,7 @@
   <meta name="twitter:description" content="Digital Marketing Specialist building practical marketing systems, content strategy, and measurable execution.">
   <meta name="twitter:image" content="https://abdullah-basyoni.com/assets/og-image.jpg">
   <script
-    type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah Basyoni","alternateName":"عبدالله بسيوني","jobTitle":"Digital Marketing Specialist","url":"https://abdullah-basyoni.com/","image":"https://abdullah-basyoni.com/assets/photo.jpg","email":"mailto:abdullah.mohamed.basyouni@gmail.com","sameAs":["https://www.linkedin.com/in/abdullahbasyoni/","https://www.instagram.com/abdullah.basyoni/","https://www.facebook.com/AbdullahBasyoni/","https://www.tiktok.com/@abdullah.basyoni"]}</script>
+    type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah Basyoni","alternateName":"عبدالله بسيوني","jobTitle":"Digital Marketing Specialist","url":"https://abdullah-basyoni.com/","image":"https://abdullah-basyoni.com/assets/photo.jpg","email":"mailto:abdullah.mohamed.basyouni@gmail.com","sameAs":["https://www.linkedin.com/in/abdullahbasyoni/","https://www.instagram.com/abdullah.basyoni/","https://www.facebook.com/AbdullahBasyoni/","https://www.tiktok.com/@abdullah.basyoni","https://www.youtube.com/@Abdullah.Basyoni"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -5115,6 +5116,17 @@
     }
 
     @media (max-width:767px) {
+      /* Mobile GPU performance: avoid expensive per-frame backdrop-filter readbacks */
+      .nav,
+      .nav-pill,
+      .vdbar,
+      .journey-float,
+      .story-dialog-head,
+      .menu {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important
+      }
+
       /* Readable, comfortable mobile typography across all sections */
       body {
         font-size: 16px
@@ -5678,6 +5690,7 @@
             <a href="https://www.instagram.com/abdullah.basyoni/" data-c="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
             <a href="https://www.facebook.com/AbdullahBasyoni/" data-c="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a>
             <a href="https://www.tiktok.com/@abdullah.basyoni" data-c="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+            <a href="https://www.youtube.com/@Abdullah.Basyoni" data-c="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.76 2 12 2 12s0 3.24.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.42-4.81ZM10 15V9l5.2 3-5.2 3Z"/></svg></a>
           </div>
         </div>
       </div>
@@ -5798,7 +5811,7 @@
     for (const l of ['en', 'ar']) { T[l].sub = DATA.hero['sub_' + l]; T[l].story_lead = DATA.story['lead_' + l]; T[l].approach_lead = DATA.approach['lead_' + l]; }
 
     /* ---------------- helpers ---------------- */
-    let lang = 'en';
+    let lang = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
     try { const s = localStorage.getItem('ab-lang'); if (s === 'ar' || s === 'en') lang = s; } catch (e) { }
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -6160,7 +6173,7 @@
       if (eh) eh.textContent = lang === 'ar' ? 'اضغط على العين لكشف الرؤية' : 'Tap the eye to reveal the vision';
       if (er) er.textContent = lang === 'ar' ? 'أعد العرض ↺' : 'Replay ↺';
       if (sw) sw.dataset.word = lang === 'ar' ? 'ببساطة.' : 'Simply.';
-      $('#flow').innerHTML = ap['chips_' + lang].map((c, i) => `<li><span class="fl-num">0${i + 1}</span><span class="fl-txt">${esc(c.charAt(0).toUpperCase() + c.slice(1))}</span></li>`).join('');
+      $('#flow').innerHTML = ap['chips_' + lang].map((c, i) => `<li><span class="fl-num" translate="no" dir="ltr">0${i + 1}</span><span class="fl-txt">${esc(c.charAt(0).toUpperCase() + c.slice(1))}</span></li>`).join('');
       $('#values').innerHTML = ap['values_' + lang].map(v => `<li><strong class="v-key">${esc(v[0].charAt(0).toUpperCase() + v[0].slice(1))}</strong> <span class="v-rest">${esc(v[1])}</span></li>`).join('');
       $('[data-k="punch"]').textContent = ap['punch_' + lang].replace(/[{}]/g, '');
       if (window._syncApproachEye) window._syncApproachEye();
@@ -6589,6 +6602,7 @@
       if (reduced) return;
       const hero = $('#home'), por = $('#portrait'), clear = $('#phClear'), pat = $('#gridp');
       const coarse = matchMedia('(pointer: coarse)').matches;
+      if (coarse) return;
       let mx = 0, my = 0, sx = -999, sy = -999, inside = false, gx = 0, gy = 0, tgx = 0, tgy = 0, vis = true;
       hero.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
@@ -6833,12 +6847,15 @@
       addEventListener('pointercancel', up);
 
       /* ---- Frame Loop (Exact Khaled Sakr Physics + RTL Mirroring) ---- */
-      let last = performance.now();
+      let last = performance.now(), idleFrames = 0;
       function frame(now) {
         requestAnimationFrame(frame);
         const dt = Math.min(.05, (now - last) / 1000); last = now;
         const rect = sec.getBoundingClientRect();
         if (rect.bottom < -60 || rect.top > innerHeight + 60) { cur.classList.remove('on'); return; }
+
+        const isSettled = ready && !dragging && !inSec && Math.abs(T - s) < 1e-4 && Math.abs(tiltX) < .02 && Math.abs(tiltY) < .02 && hover < 0;
+        if (isSettled) { if (++idleFrames > 12) return; } else { idleFrames = 0; }
 
         const k = reduced ? 1e3 : dragging ? 18 : 5.2;
         s += (T - s) * (1 - Math.exp(-k * dt));
@@ -6986,28 +7003,36 @@
 
     /* ---------------- Sticky-Stacking Services Scroll Scale (OX Tech mechanics) ---------------- */
     (function initSvcStack() {
-      let raf = 0;
+      let raf = 0, navH = 82, peek = 12, base = 186, cardH = 320;
+      const measure = () => {
+        const sec = $('#services');
+        if (!sec) return;
+        const head = sec.querySelector('.sec-head');
+        const firstCard = $('#svcStack .svc-card');
+        navH = innerWidth <= 860 ? 72 : 82;
+        peek = innerWidth <= 860 ? 8 : 12;
+        base = navH + (head ? head.offsetHeight : 96) + 8;
+        cardH = firstCard ? (firstCard.offsetHeight || 320) : 320;
+        sec.style.setProperty('--svc-nav', navH + 'px');
+        sec.style.setProperty('--svc-peek', peek + 'px');
+        sec.style.setProperty('--svc-base', base + 'px');
+      };
       const update = () => {
         raf = 0;
         const sec = $('#services');
         const cards = $$('#svcStack .svc-card');
         if (!sec || !cards.length) return;
-        const head = sec.querySelector('.sec-head');
-        const navH = innerWidth <= 860 ? 72 : 82;
-        const peek = innerWidth <= 860 ? 8 : 12;
-        const base = navH + (head ? head.offsetHeight : 96) + 8;
-        sec.style.setProperty('--svc-nav', navH + 'px');
-        sec.style.setProperty('--svc-peek', peek + 'px');
-        sec.style.setProperty('--svc-base', base + 'px');
+        const sr = sec.getBoundingClientRect();
+        if (sr.bottom < -120 || sr.top > innerHeight + 120) return;
         if (reduced) { cards.forEach(c => { c.style.scale = '1'; }); return; }
         const tops = cards.map(c => c.getBoundingClientRect().top);
-        const h = cards[0].offsetHeight || 320;
+        const h = Math.max(180, cardH);
         for (let i = 0; i < cards.length; i++) {
           let depth = 0;
           for (let j = i + 1; j < cards.length; j++) {
             const targetTop = base + j * peek;
             const dist = tops[j] - targetTop;
-            const p = Math.min(1, Math.max(0, 1 - dist / Math.max(180, h)));
+            const p = Math.min(1, Math.max(0, 1 - dist / h));
             depth += p;
           }
           const sc = Math.max(0.9, 1 - 0.025 * depth);
@@ -7015,10 +7040,11 @@
         }
       };
       const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-      window._syncSvcStack = queue;
+      const onResize = () => { measure(); queue(); };
+      window._syncSvcStack = onResize;
       addEventListener('scroll', queue, { passive: true });
-      addEventListener('resize', queue, { passive: true });
-      queue();
+      addEventListener('resize', onResize, { passive: true });
+      onResize();
     })();
 
     /* ---------------- Scroll-Lit Method Journey + Scroll Spy + Progress Bar ---------------- */
@@ -7030,6 +7056,7 @@
         const items = $$('#methodStepper .m-step');
         if (!box || !items.length) return;
         const r = box.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > innerHeight + 120) return;
         const prog = Math.min(1, Math.max(0, (innerHeight * .72 - r.top) / Math.max(1, r.height)));
         if (fill) fill.style.transform = `scaleY(${prog.toFixed(4)})`;
         items.forEach(el => {
@@ -7156,16 +7183,16 @@
           return;
         }
 
-        // 1. Flow items: readable slower cadence (650ms apart, 700ms pop hold) so a human reads each comfortably
-        let t = 180;
+        // 1. Flow items: snappy readable cadence so user immediately sees each card pop & settle
+        let t = 90;
         flowItems.forEach(el => {
           stepTimers.push(setTimeout(() => el.classList.add('is-pop'), t));
-          stepTimers.push(setTimeout(() => { el.classList.remove('is-pop'); el.classList.add('is-settled'); }, t + 700));
-          t += 650;
+          stepTimers.push(setTimeout(() => { el.classList.remove('is-pop'); el.classList.add('is-settled'); }, t + 360));
+          t += 260;
         });
 
         // 2. Sync scroll-scrubbed section immediately once flow settles
-        stepTimers.push(setTimeout(updateScrollScrub, t + 120));
+        stepTimers.push(setTimeout(updateScrollScrub, t + 80));
       };
 
       const startReveal = () => {
@@ -7175,21 +7202,28 @@
         const sw = $('#simplyWord');
         if (sw) { sw.textContent = ''; sw.style.setProperty('--sg', '0'); }
         const phrase = getPhrase();
+        const scrollToTopOfAbout = () => {
+          if (!aboutSec) return;
+          const top = Math.max(0, aboutSec.getBoundingClientRect().top + scrollY - (innerWidth <= 860 ? 72 : 84));
+          scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+        };
         if (reduced) {
           stage.hidden = true;
           rev.hidden = false;
           typeEl.textContent = phrase;
           showItems(true);
+          scrollToTopOfAbout();
           return;
         }
-        // Step 1: Full box & eyelid close -> Step 2: Bright blue light line -> Step 3: Dissolve -> Text types
+        // Step 1: Fast crisp eyelid close -> Step 2: Bright blue beam -> Step 3: Dissolve + scroll to top of reveal -> Type
         stage.classList.add('is-closing');
-        stepTimers.push(setTimeout(() => stage.classList.add('is-beam'), 220));
-        stepTimers.push(setTimeout(() => stage.classList.add('is-dissolving'), 640));
+        stepTimers.push(setTimeout(() => stage.classList.add('is-beam'), 140));
+        stepTimers.push(setTimeout(() => stage.classList.add('is-dissolving'), 320));
         stepTimers.push(setTimeout(() => {
           stage.hidden = true;
           stage.classList.remove('is-closing', 'is-beam', 'is-dissolving');
           rev.hidden = false;
+          scrollToTopOfAbout();
           updateScrollScrub();
           typeEl.innerHTML = '<span class="tw-txt"></span><span class="tw-cur" aria-hidden="true"></span>';
           const txtEl = typeEl.querySelector('.tw-txt');
@@ -7199,15 +7233,15 @@
             i++;
             txtEl.textContent = words.slice(0, i).join(' ');
             if (i < words.length) {
-              twTimer = setTimeout(tick, 80);
+              twTimer = setTimeout(tick, 45);
             } else {
               const cur = typeEl.querySelector('.tw-cur');
-              if (cur) stepTimers.push(setTimeout(() => cur.remove(), 700));
+              if (cur) stepTimers.push(setTimeout(() => cur.remove(), 400));
               showItems(false);
             }
           };
           tick();
-        }, 1020));
+        }, 520));
       };
 
       const resetEye = () => {
