@@ -60,6 +60,7 @@ services:
     ports: ["127.0.0.1:4321:4321"]
 YML
 
+install -m 600 "$ENVF" "$APP/.env"   # the compose file reads env_file: .env from the checkout (git-ignored)
 cd "$APP"
 DC="docker compose -p ghawth -f docker-compose.yml -f $BASE/compose.override.yml --env-file $ENVF --profile prod"
 # Build, then migrate (and seed once) before the app starts serving
