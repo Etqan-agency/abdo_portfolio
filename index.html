@@ -807,8 +807,8 @@
     [dir=rtl] .h2 {
       font-weight: 900;
       letter-spacing: 0;
-      line-height: 1.15;
-      font-size: clamp(36px, 4.8vw, 68px)
+      line-height: 1.32;
+      font-size: clamp(34px, 4.8vw, 68px)
     }
 
     .eyebrow {
@@ -1286,7 +1286,8 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      text-align: center
+      text-align: center;
+      padding: 3px 0
     }
 
     .vm span {
@@ -1297,26 +1298,28 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 0
+      top: 3px
     }
 
     .vt {
-      font: 400 clamp(26px, 3vw, 38px)/1.14 var(--serif);
+      font: 400 clamp(26px, 3vw, 38px)/1.18 var(--serif);
       letter-spacing: -.01em;
       color: var(--paper)
     }
 
     [dir=rtl] .vt {
       letter-spacing: 0;
-      line-height: 1.24
+      line-height: 1.3
     }
 
     .vs {
-      color: var(--blue)
+      color: var(--blue);
+      font-size: 14px !important;
+      line-height: 1.55 !important
     }
 
     .vy {
-      font: 400 13.5px/1.35 var(--sans);
+      font: 400 15px/1.55 var(--sans);
       color: var(--mist)
     }
 
@@ -1898,6 +1901,7 @@
     .cs-links {
       display: flex;
       flex-direction: column;
+      gap: 10px;
       list-style: none;
       margin: 0;
       padding: 0
@@ -1905,25 +1909,65 @@
 
     .cs-links a {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
-      text-decoration: none
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(95, 158, 219, .32);
+      border-radius: 14px;
+      background: rgba(95, 158, 219, .08);
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease
     }
 
-    .cs-links li:last-child a {
-      border-bottom: 1px solid var(--line)
+    .cs-links a:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      background: rgba(95, 158, 219, .15)
     }
 
-    .cs-links a:hover span:first-child {
-      text-decoration: underline;
-      text-underline-offset: 4px
+    .cs-links a span:first-child {
+      color: var(--paper);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.45
     }
 
     .cs-links a span:last-child {
-      color: var(--mist);
-      font-size: 14px
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--blue);
+      color: #091322;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0
+    }
+
+    .cs-links a span:last-child::after {
+      content: " ↗"
+    }
+
+    html[data-theme="light"] .cs-links a {
+      background: #F8FAFC;
+      border-color: rgba(43, 108, 176, .28)
+    }
+
+    html[data-theme="light"] .cs-links a:hover {
+      background: #EFF6FF;
+      border-color: #2B6CB0
+    }
+
+    html[data-theme="light"] .cs-links a span:first-child {
+      color: #111827
+    }
+
+    html[data-theme="light"] .cs-links a span:last-child {
+      background: #111827;
+      color: #FFFFFF
     }
 
     .cs-sub {
@@ -2653,18 +2697,35 @@
     .socials {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 28px;
-      font-size: 14px
+      gap: 12px;
+      margin-top: 28px
     }
 
     .socials a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      opacity: .8
+      color: var(--paper);
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease
+    }
+
+    .socials a svg {
+      width: 19px;
+      height: 19px;
+      display: block
     }
 
     .socials a:hover {
-      opacity: 1
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(95, 158, 219, .1)
     }
 
     .contact-cta {
@@ -4501,16 +4562,13 @@
       }
 
       .contact .socials {
-        gap: 8px 12px
+        gap: 10px
       }
 
       .contact .socials a {
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        padding-inline: 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px
+        width: 44px;
+        height: 44px;
+        padding: 0
       }
 
       /* Prevent .wa-float from covering footer text */
@@ -4963,9 +5021,20 @@
     html[data-theme="light"] .vy,
     html[data-theme="light"] .svc-card-need,
     html[data-theme="light"] .m-step p,
-    html[data-theme="light"] .contact .cards dt,
-    html[data-theme="light"] .contact .socials a {
+    html[data-theme="light"] .contact .cards dt {
       color: #475569 !important
+    }
+
+    html[data-theme="light"] .contact .socials a {
+      background: #FFFFFF;
+      border-color: rgba(17, 24, 39, .14);
+      color: #1E293B !important
+    }
+
+    html[data-theme="light"] .contact .socials a:hover {
+      border-color: #2B6CB0;
+      color: #2B6CB0 !important;
+      background: rgba(43, 108, 176, .08)
     }
 
     html[data-theme="light"] .h2,
@@ -5046,9 +5115,49 @@
     }
 
     @media (max-width:767px) {
+      /* Readable, comfortable mobile typography across all sections */
+      body {
+        font-size: 16px
+      }
+
+      .lead,
+      .hero-sub,
+      .m-step p,
+      .cs-sec p,
+      .story-box p,
+      .timeline p {
+        font-size: 16px !important;
+        line-height: 1.72 !important
+      }
+
+      .sec-head .lead {
+        margin-top: 14px
+      }
+
+      .svc-card-need {
+        font-size: 15.5px !important;
+        line-height: 1.65 !important
+      }
+
+      .svc-card-list li {
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+        padding: 11px 14px !important
+      }
+
+      .svc-card-proof p {
+        font-size: 14.5px !important;
+        line-height: 1.55 !important
+      }
+
       .vhs {
-        --H: min(60vw, 40svh);
-        height: clamp(610px, 88svh, 760px)
+        --H: min(62vw, 38svh);
+        height: calc(var(--H) + 325px);
+        min-height: 565px
+      }
+
+      .vshelf {
+        top: 44px
       }
 
       .vtabs {
@@ -5060,22 +5169,32 @@
 
       .vtabs button {
         min-height: 44px;
-        padding: 0 11px;
+        padding: 0 14px;
         margin-inline-start: 0;
-        font-size: 11px
+        font-size: 13.5px
       }
 
       .vt {
-        font-size: 24px
+        font-size: 26px
+      }
+
+      .vs {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important
+      }
+
+      .vy {
+        font-size: 15px !important;
+        line-height: 1.55 !important
       }
 
       .vcap {
-        top: calc(50% + var(--H)/2 + 22px);
-        width: calc(100% - 116px)
+        top: calc(88px + var(--H) + 18px);
+        width: calc(100% - 110px)
       }
 
       .varrow {
-        top: calc(50% + var(--H)/2 + 28px)
+        top: calc(88px + var(--H) + 24px)
       }
 
       .varrow.l {
@@ -5555,10 +5674,10 @@
             </div>
           </dl>
           <div class="socials">
-            <a href="https://www.linkedin.com/in/abdullahbasyoni/" data-c="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.instagram.com/abdullah.basyoni/" data-c="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.facebook.com/AbdullahBasyoni/" data-c="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a href="https://www.tiktok.com/@abdullah.basyoni" data-c="tiktok" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.linkedin.com/in/abdullahbasyoni/" data-c="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
+            <a href="https://www.instagram.com/abdullah.basyoni/" data-c="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/AbdullahBasyoni/" data-c="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a>
+            <a href="https://www.tiktok.com/@abdullah.basyoni" data-c="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
           </div>
         </div>
       </div>
