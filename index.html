@@ -6274,7 +6274,8 @@
       return `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round 3px)`;
     }
 
-    function openCase(id, sourceRect = null) {
+    let caseHistoryPushed = false, ignoreCasePop = false;
+    function openCase(id, sourceRect = null, fromHistory = false) {
       const c = caseById[id]; if (!c) return;
       const wasOpen = det.classList.contains('open');
       if (!wasOpen) lastFocus = document.activeElement;
@@ -6301,21 +6302,38 @@
         );
       }
       runDetailAnimations(true);
-      try { history.replaceState(null, '', '#case-' + id); } catch (e) { }
+      try {
+        if (!wasOpen && !fromHistory) {
+          history.pushState({ abModal: 'case', id }, '', '#case-' + id);
+          caseHistoryPushed = true;
+        } else {
+          history.replaceState({ abModal: 'case', id }, '', '#case-' + id);
+        }
+      } catch (e) { }
       $('#csClose').focus({ preventScroll: true });
     }
 
-    function closeCase() {
+    function closeCase(fromPop) {
       if (!openId) return;
+      const isPop = fromPop === true;
       const closingId = openId;
       openId = null;
       cancelAnimationFrame(inkRaf);
+      if (!isPop && caseHistoryPushed) {
+        caseHistoryPushed = false;
+        ignoreCasePop = true;
+        try { history.back(); } catch (e) { ignoreCasePop = false; }
+      } else if (isPop) {
+        caseHistoryPushed = false;
+      }
       const finish = () => {
         det.classList.remove('open'); det.style.visibility = 'hidden'; det.setAttribute('aria-hidden', 'true');
         det.getAnimations().forEach(x => x.cancel());
         det.querySelectorAll('.ln').forEach(l => l.getAnimations().forEach(x => x.cancel()));
         document.documentElement.style.overflow = '';
-        try { history.replaceState(null, '', '#work'); } catch (e) { }
+        if (!isPop && location.hash.startsWith('#case-')) {
+          try { history.replaceState(null, '', '#work'); } catch (e) { }
+        }
         lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
       };
       if (reduced) { finish(); return; }
@@ -6337,6 +6355,11 @@
       );
       a.onfinish = finish;
     }
+
+    addEventListener('popstate', () => {
+      if (ignoreCasePop) { ignoreCasePop = false; return; }
+      if (openId) closeCase(true);
+    });
 
     function stepCase(d) {
       const ids = visibleCaseIds(); if (!ids.length) return;
@@ -7121,22 +7144,39 @@
       };
       dialog?.addEventListener('scroll', updateModalTimeline, { passive: true });
       addEventListener('resize', updateModalTimeline, { passive: true });
+      let storyHistoryPushed = false, ignoreStoryPop = false;
       const openModal = () => {
         if (!modal) return;
         modal.hidden = false;
         document.documentElement.style.overflow = 'hidden';
         if (dialog) dialog.scrollTop = 0;
         requestAnimationFrame(updateModalTimeline);
+        try {
+          history.pushState({ abModal: 'story' }, '', '#story');
+          storyHistoryPushed = true;
+        } catch (e) { }
         $('#storyClose')?.focus({ preventScroll: true });
       };
-      const closeModal = () => {
+      const closeModal = (fromPop) => {
         if (!modal || modal.hidden) return;
+        const isPop = fromPop === true;
         modal.hidden = true;
         document.documentElement.style.overflow = '';
+        if (!isPop && storyHistoryPushed) {
+          storyHistoryPushed = false;
+          ignoreStoryPop = true;
+          try { history.back(); } catch (e) { ignoreStoryPop = false; }
+        } else if (isPop) {
+          storyHistoryPushed = false;
+        }
       };
+      addEventListener('popstate', () => {
+        if (ignoreStoryPop) { ignoreStoryPop = false; return; }
+        if (modal && !modal.hidden) closeModal(true);
+      });
       btn?.addEventListener('click', openModal);
-      $('#storyClose')?.addEventListener('click', closeModal);
-      $('#storyModalCta')?.addEventListener('click', closeModal);
+      $('#storyClose')?.addEventListener('click', () => closeModal(false));
+      $('#storyModalCta')?.addEventListener('click', () => { storyHistoryPushed = false; closeModal(true); });
       modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
 
