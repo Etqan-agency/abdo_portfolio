@@ -1,26 +1,16 @@
 {
   "DATA": {
+    "cv": {
+      "ar": "assets/Abdullah-Basyoni-CV-AR.pdf",
+      "en": "assets/Abdullah-Basyoni-CV-EN.pdf"
+    },
     "hero": {
-      "eyebrow_en": "Digital Marketing Specialist",
-      "eyebrow_ar": "متخصص في التسويق الرقمي",
-      "title_en": [
-        "From chaos",
-        "to {clarity}."
-      ],
-      "title_ar": [
-        "من {التشتت}",
-        "إلى {الوضوح}."
-      ],
-      "sub_en": "I help brands move from chaos to clarity, in who they are, what they say, and where they stand in the market.",
+      "sub_en": "I help business owners and their teams diagnose marketing and operational challenges, and turn scattered ideas into clear decisions and practical steps.",
       "sub_ar": "أساعد أصحاب الأعمال وفرقهم على فهم مشكلاتهم التسويقية والتشغيلية، وتحويل الأفكار المتفرقة إلى قرارات وخطوات عملية واضحة.",
-      "cta1_en": "Let's talk",
-      "cta1_ar": "لنتحدث",
-      "cta2_en": "See the work",
-      "cta2_ar": "استعرض أعمالي",
+      "now_en": "Now: content strategy & merchant community at Qumra",
+      "now_ar": "حاليًا: استراتيجية المحتوى ومجتمع التجار في قُمرة",
       "slogan_en": "Try one more time",
-      "slogan_ar": "حاول كمان مرة",
-      "scroll_en": "Scroll",
-      "scroll_ar": "اكتشف المزيد"
+      "slogan_ar": "حاول كمان مرة"
     },
     "stats": [
       [
@@ -45,10 +35,6 @@
       ]
     ],
     "story": {
-      "eyebrow_en": "The story",
-      "eyebrow_ar": "قصتي",
-      "title_en": "How I got here",
-      "title_ar": "كيف وصلت إلى هنا؟",
       "lead_en": "A journey that began in operations and team management, eventually guiding me into marketing and systems building.",
       "lead_ar": "رحلة بدأت من التشغيل وإدارة الفرق، ثم قادتني إلى التسويق وبناء الأنظمة.",
       "paras_en": [
@@ -65,10 +51,6 @@
       ]
     },
     "approach": {
-      "eyebrow_en": "Approach",
-      "eyebrow_ar": "منهجي",
-      "title_en": "How I See Marketing",
-      "title_ar": "كيف أرى التسويق؟",
       "lead_en": "I don't believe marketing is a fixed formula. Every company, market, and audience has its own context, and what succeeds for one brand might fail for another. That's why I always start with understanding, followed by prioritizing, testing, measuring, and evolving.",
       "lead_ar": "لا أؤمن بأن التسويق معادلة ثابتة. لكل شركة وسوق وجمهور سياقه الخاص، وما ينجح في حالة قد لا يصلح لأخرى. لذلك أبدأ بالفهم، ثم أحدد الأولويات، وأختبر، وأقيس، وأطوّر.",
       "chips_en": [
@@ -125,10 +107,6 @@
       "punch_ar": "التسويق لا يقتصر على أن {تُرى}؛ بل أن {تُفهم}، وأن يتحول هذا الفهم إلى {نتائج}."
     },
     "journey": {
-      "eyebrow_en": "2019 to Present",
-      "eyebrow_ar": "2019 ← الآن",
-      "title_en": "The Journey",
-      "title_ar": "رحلتي المهنية",
       "items": [
         [
           "2019",
@@ -173,6 +151,7 @@
         "id": "mantorose",
         "cat": "strategy",
         "brand": "Mantorose",
+        "brand_ar": "مانتوروز",
         "logo": "assets/brands/mantorose.png",
         "region_en": "KSA",
         "region_ar": "السعودية",
@@ -228,7 +207,10 @@
             "label_en": "Marketing strategy (full deck)",
             "label_ar": "الاستراتيجية التسويقية (العرض الكامل)"
           }
-        ]
+        ],
+        "feat": true,
+        "badge_en": "Turning point",
+        "badge_ar": "نقطة تحوّل"
       },
       {
         "id": "aone",
@@ -281,17 +263,17 @@
           {
             "src": "assets/work/aone/aone-performance.png",
             "cap_en": "90-day performance, +632% impressions, +740% 3-sec video views",
-            "cap_ar": "أداء 90 يومًا, ارتفاع مرات الظهور 632% ومشاهدات الفيديو لمدة 3 ثوانٍ 740%"
+            "cap_ar": "أداء 90 يومًا: ارتفاع مرات الظهور 632% ومشاهدات الفيديو لمدة 3 ثوانٍ 740%"
           },
           {
             "src": "assets/work/aone/aone-reach.png",
             "cap_en": "90-day reach, 18,927 impressions, 2,472 engagements, 378 net followers",
-            "cap_ar": "وصول خلال 90 يومًا, 18,927 مرة ظهور، و2,472 تفاعلًا، و378 صافي متابعين"
+            "cap_ar": "وصول خلال 90 يومًا: 18,927 مرة ظهور، و2,472 تفاعلًا، و378 صافي متابعين"
           },
           {
             "src": "assets/work/aone/aone-page.png",
             "cap_en": "A_ONE page, 2,013 followers",
-            "cap_ar": "صفحة A_ONE, 2,013 متابعًا"
+            "cap_ar": "صفحة A_ONE: 2,013 متابعًا"
           }
         ],
         "pdfs": [
@@ -300,7 +282,10 @@
             "label_en": "Monthly content plan (sample)",
             "label_ar": "نموذج لخطة المحتوى الشهرية"
           }
-        ]
+        ],
+        "feat": true,
+        "badge_en": "Best numbers",
+        "badge_ar": "أفضل النتائج الرقمية"
       },
       {
         "id": "sitdown",
@@ -358,7 +343,10 @@
             "label_en": "Content & design brief (Google Sheet)",
             "label_ar": "موجز المحتوى والتصميم (Google Sheet)"
           }
-        ]
+        ],
+        "feat": true,
+        "badge_en": "Growth",
+        "badge_ar": "نمو"
       },
       {
         "id": "karaminn",
@@ -453,6 +441,7 @@
         "id": "broasted",
         "cat": "social",
         "brand": "Broasted Karam",
+        "brand_ar": "بروستد كرم",
         "logo": "assets/brands/broasted.png",
         "region_en": "KSA",
         "region_ar": "السعودية",
@@ -505,13 +494,13 @@
             "src": "assets/work/broasted/broasted-master.mp4",
             "poster": "assets/work/broasted/broasted-master-poster.jpg",
             "cap_en": "Master campaign film, \"Karam for everyone\" (the car-scene concept I scripted)",
-            "cap_ar": "فيلم الحملة الرئيس, «كله كرم» (فكرة مشهد السيارة التي كتبتها)"
+            "cap_ar": "فيلم الحملة الرئيس: «كله كرم» (فكرة مشهد السيارة التي كتبتها)"
           },
           {
             "src": "assets/work/broasted/broasted-reel.mp4",
             "poster": "assets/work/broasted/broasted-reel-poster.jpg",
             "cap_en": "Reel, \"Who wants some?\"",
-            "cap_ar": "مقطع قصير, «الكرم معي مين يبي؟»"
+            "cap_ar": "مقطع قصير: «الكرم معي مين يبي؟»"
           }
         ],
         "gallery": [
@@ -553,7 +542,7 @@
           {
             "src": "assets/work/broasted/broasted-reel-still.jpg",
             "cap_en": "Reel still, first bite",
-            "cap_ar": "لقطة من المقطع, أول قضمة"
+            "cap_ar": "لقطة من المقطع: أول قضمة"
           },
           {
             "src": "assets/work/broasted/broasted-eid.jpg",
@@ -563,7 +552,7 @@
           {
             "src": "assets/work/broasted/broasted-contest.jpg",
             "cap_en": "Engagement post, win SAR 500",
-            "cap_ar": "منشور مسابقة, اربح 500 ريال"
+            "cap_ar": "منشور مسابقة: اربح 500 ريال"
           }
         ],
         "links": [
@@ -585,6 +574,7 @@
         "id": "kiin",
         "cat": "social",
         "brand": "KIIN",
+        "brand_ar": "كيين",
         "logo": "assets/brands/kiin.png",
         "region_en": "KSA",
         "region_ar": "السعودية",
@@ -640,7 +630,7 @@
           {
             "src": "assets/work/kiin/g1.jpg",
             "cap_en": "Campaign key visual, \"tastier flavor, epic vibe\"",
-            "cap_ar": "الهوية البصرية الرئيسة للحملة, «طعمه أحلى وجوّه خطير»"
+            "cap_ar": "الهوية البصرية الرئيسة للحملة: «طعمه أحلى وجوّه خطير»"
           },
           {
             "src": "assets/work/kiin/g2.jpg",
@@ -695,6 +685,7 @@
         "id": "takyt",
         "cat": "content",
         "brand": "Takyt Ons",
+        "brand_ar": "تكية أنس",
         "logo": "assets/brands/takyt.png",
         "region_en": "KSA",
         "region_ar": "السعودية",
@@ -761,12 +752,12 @@
           {
             "src": "assets/work/takyt/g4.jpg",
             "cap_en": "Founding Day offer, 3 jibati for the price of 2",
-            "cap_ar": "عرض يوم التأسيس, 3 قطع جباتي بسعر قطعتين"
+            "cap_ar": "عرض يوم التأسيس: 3 قطع جباتي بسعر قطعتين"
           },
           {
             "src": "assets/work/takyt/g5.jpg",
             "cap_en": "Founding Day, a heritage story",
-            "cap_ar": "يوم التأسيس, حكاية من التراث"
+            "cap_ar": "يوم التأسيس: حكاية من التراث"
           },
           {
             "src": "assets/work/takyt/g6.jpg",
@@ -887,7 +878,7 @@
           {
             "src": "assets/work/monacool/g7.jpg",
             "cap_en": "Hydration tips, water is energy in Ramadan",
-            "cap_ar": "نصائح للترطيب, الماء مصدر الطاقة في رمضان"
+            "cap_ar": "نصائح للترطيب: الماء مصدر الطاقة في رمضان"
           }
         ],
         "pdfs": [
@@ -907,6 +898,7 @@
         "id": "voiceover",
         "cat": "voice",
         "brand": "Voice-Over",
+        "brand_ar": "التعليق الصوتي",
         "logo": "assets/brands/voiceover.png",
         "region_en": "KSA",
         "region_ar": "السعودية",
@@ -942,8 +934,8 @@
           "End-to-end ownership: script, voice and on-camera presence"
         ],
         "results_ar": [
-          "المستشار, كتابة خمسة نصوص وتسجيل التعليق الصوتي لها، مع الظهور أمام الكاميرا في اثنين منها",
-          "أكو شاورما, إعلان بأسلوب التجربة، كتبت نصه وقدمت التعليق الصوتي باللهجة السعودية",
+          "المستشار: كتابة خمسة نصوص وتسجيل التعليق الصوتي لها، مع الظهور أمام الكاميرا في اثنين منها",
+          "أكو شاورما: إعلان بأسلوب التجربة، كتبت نصه وقدمت التعليق الصوتي باللهجة السعودية",
           "تنفيذ متكامل يجمع بين النص والصوت والظهور أمام الكاميرا"
         ],
         "videos": [
@@ -951,31 +943,31 @@
             "src": "assets/work/voiceover/almustashar-v1.mp4",
             "poster": "assets/work/voiceover/almustashar-v1-poster.jpg",
             "cap_en": "Al-Mustashar, company-formation ad I scripted and voiced",
-            "cap_ar": "المستشار, إعلان لتأسيس الشركات، كتبته وقدمت تعليقه الصوتي"
+            "cap_ar": "المستشار: إعلان لتأسيس الشركات، كتبته وقدمت تعليقه الصوتي"
           },
           {
             "src": "assets/work/voiceover/almustashar-v2.mp4",
             "poster": "assets/work/voiceover/almustashar-v2-poster.jpg",
             "cap_en": "Al-Mustashar, services ad, scripted and voiced",
-            "cap_ar": "المستشار, إعلان للخدمات، كتابة وتعليق صوتي"
+            "cap_ar": "المستشار: إعلان للخدمات، كتابة وتعليق صوتي"
           },
           {
             "src": "assets/work/voiceover/aku-shawerma.mp4",
             "poster": "assets/work/voiceover/aku-shawerma-poster.jpg",
             "cap_en": "Aku Shawerma, a tasting-style ad I scripted and voiced",
-            "cap_ar": "أكو شاورما, إعلان بأسلوب التجربة، كتابة وتعليق صوتي"
+            "cap_ar": "أكو شاورما: إعلان بأسلوب التجربة، كتابة وتعليق صوتي"
           }
         ],
         "pdfs": [
           {
             "file": "assets/work/voiceover/almustashar-scripts.pdf",
             "label_en": "Al-Mustashar, the scripts I wrote",
-            "label_ar": "المستشار, النصوص التي كتبتها"
+            "label_ar": "المستشار: النصوص التي كتبتها"
           },
           {
             "file": "assets/work/voiceover/aku-shawerma-script.pdf",
             "label_en": "Aku Shawerma, the script I wrote",
-            "label_ar": "أكو شاورما, النص الذي كتبته"
+            "label_ar": "أكو شاورما: النص الذي كتبته"
           }
         ]
       },
@@ -983,6 +975,7 @@
         "id": "almanara",
         "cat": "content",
         "brand": "Al-Manara",
+        "brand_ar": "المنارة",
         "logo": "assets/brands/almanara.png",
         "region_en": "KSA",
         "region_ar": "السعودية",
@@ -1051,7 +1044,7 @@
             "title_en": "Shajan",
             "title_ar": "شجن",
             "note_en": "Construction-waste container rental in Riyadh, full website copy across home, about, services, projects and contact.",
-            "note_ar": "شركة لتأجير حاويات مخلفات البناء في الرياض, كتبت محتوى الموقع كاملًا، من الصفحة الرئيسة ونبذة الشركة إلى الخدمات وسوابق الأعمال وصفحة التواصل.",
+            "note_ar": "شركة لتأجير حاويات مخلفات البناء في الرياض؛ كتبت محتوى الموقع كاملًا، من الصفحة الرئيسة ونبذة الشركة إلى الخدمات وسوابق الأعمال وصفحة التواصل.",
             "thumb": "assets/work/almanara/shajan-cover.jpg",
             "pdf": "assets/work/almanara/shajan-website-content.pdf",
             "link": "https://shajan1.com/"
@@ -1060,7 +1053,7 @@
             "title_en": "SulConsult Group (SCG)",
             "title_ar": "مجموعة سل كونسلت (SCG)",
             "note_en": "Corporate consulting firm in Taif, company profile: who we are, vision, values, services and target sectors.",
-            "note_ar": "شركة استشارات مؤسسية في الطائف, أعددت محتوى الملف التعريفي، بما يشمل التعريف والرؤية والقيم والخدمات والقطاعات المستهدفة.",
+            "note_ar": "شركة استشارات مؤسسية في الطائف؛ أعددت محتوى الملف التعريفي، بما يشمل التعريف والرؤية والقيم والخدمات والقطاعات المستهدفة.",
             "thumb": "assets/work/almanara/scg-cover.jpg",
             "pdf": "assets/work/almanara/scg-profile.pdf",
             "link": "https://scg-s.com/"
@@ -1069,7 +1062,7 @@
             "title_en": "One Care",
             "title_ar": "ون كير",
             "note_en": "Digital booking platform for clinics and beauty salons in KSA, full company profile and messaging.",
-            "note_ar": "منصة رقمية لحجز مواعيد العيادات وصالونات التجميل في السعودية, أعددت الملف التعريفي ورسائل العلامة كاملة.",
+            "note_ar": "منصة رقمية لحجز مواعيد العيادات وصالونات التجميل في السعودية؛ أعددت الملف التعريفي ورسائل العلامة كاملة.",
             "thumb": "assets/work/almanara/onecare-cover.jpg",
             "pdf": "assets/work/almanara/onecare-profile.pdf"
           }
@@ -1079,6 +1072,7 @@
         "id": "qumra",
         "cat": "strategy",
         "brand": "Qumra",
+        "brand_ar": "قُمرة",
         "logo": "assets/brands/qumra.png",
         "region_en": "Egypt",
         "region_ar": "مصر",
@@ -1136,9 +1130,115 @@
             "label_en": "Qumra platform",
             "label_ar": "منصة قمرة"
           }
-        ]
+        ],
+        "feat": true,
+        "badge_en": "Record high",
+        "badge_ar": "أعلى تسجيلات"
       }
-    ]
+    ],
+    "marquee": {
+      "en": [
+        "GROWTH",
+        "STRATEGY",
+        "CONTENT SYSTEMS",
+        "MARKETING",
+        "CLARITY",
+        "TRY ONE MORE TIME"
+      ],
+      "ar": [
+        "نمو",
+        "استراتيجية",
+        "أنظمة محتوى",
+        "تسويق",
+        "وضوح",
+        "حاول كمان مرة"
+      ]
+    },
+    "proof": {
+      "record_en": "Contributed to the highest sign-ups in Qumra's history",
+      "record_ar": "ساهمت في أعلى أرقام تسجيل في تاريخ منصة قُمرة"
+    },
+    "method": {
+      "chain_en": [
+        "Business goal",
+        "Market",
+        "Customer",
+        "Positioning",
+        "Message",
+        "Content",
+        "Campaign",
+        "Measure"
+      ],
+      "chain_ar": [
+        "هدف البيزنس",
+        "السوق",
+        "العميل",
+        "التموضع",
+        "الرسالة",
+        "المحتوى",
+        "الحملة",
+        "القياس"
+      ],
+      "post_index": 5,
+      "post_note_en": "The post comes here",
+      "post_note_ar": "البوست يأتي هنا",
+      "steps": [
+        {
+          "t_en": "Business goal",
+          "t_ar": "هدف البيزنس",
+          "q_en": "What does the business need: sign-ups, sales, or awareness in a new market?",
+          "q_ar": "ماذا يحتاج البيزنس: تسجيلات، مبيعات، أم وعي في سوق جديد؟",
+          "cases": [
+            "qumra",
+            "broasted"
+          ]
+        },
+        {
+          "t_en": "Market and customer",
+          "t_ar": "السوق والعميل",
+          "q_en": "Who are we up against, and who exactly do we talk to first?",
+          "q_ar": "من ننافس، وبمن نبدأ الكلام تحديدًا؟",
+          "cases": [
+            "karaminn",
+            "mantorose"
+          ]
+        },
+        {
+          "t_en": "Positioning and message",
+          "t_ar": "التموضع والرسالة",
+          "q_en": "What do we say, and why should this audience care?",
+          "q_ar": "ماذا نقول، ولماذا يهتم هذا الجمهور؟",
+          "cases": [
+            "mantorose",
+            "aone"
+          ]
+        },
+        {
+          "t_en": "Content and campaigns",
+          "t_ar": "المحتوى والحملات",
+          "q_en": "Which channels, calendar, scripts and briefs carry that message?",
+          "q_ar": "أي قنوات وتقويم وسكربتات وبريفات تحمل هذه الرسالة؟",
+          "cases": [
+            "broasted",
+            "kiin"
+          ]
+        },
+        {
+          "t_en": "Measure and learn",
+          "t_ar": "القياس والتعلّم",
+          "q_en": "What do the numbers say? Keep what works, change what doesn't.",
+          "q_ar": "ماذا تقول الأرقام؟ نُبقي ما ينجح ونغيّر ما لا ينجح.",
+          "cases": [
+            "aone",
+            "qumra"
+          ]
+        }
+      ]
+    },
+    "based": {
+      "en": "",
+      "ar": ""
+    }
   },
   "SERVICES": {
     "main": [
@@ -1475,6 +1575,8 @@
     "KIIN",
     "Takyt Ons",
     "MonaCool",
+    "Al-Manara",
+    "Qumra",
     "Al-Mustashar",
     "Aku Shawerma",
     "Pioneers",
@@ -1484,7 +1586,9 @@
     "Dr Diet",
     "Karizma",
     "Aram",
-    "Dana"
+    "Dana",
+    "Black Mushroom",
+    "Gulf Telecom"
   ],
   "BRAND_CASE": {
     "Mantorose": "mantorose",
@@ -1495,6 +1599,8 @@
     "KIIN": "kiin",
     "Takyt Ons": "takyt",
     "MonaCool": "monacool",
+    "Al-Manara": "almanara",
+    "Qumra": "qumra",
     "Al-Mustashar": "voiceover",
     "Aku Shawerma": "voiceover"
   },
@@ -1512,15 +1618,15 @@
       "nav_contact": "Contact",
       "talk": "Let's talk",
       "lang_btn": "العربية",
-      "line": "From chaos to clarity.",
+      "line": "Strategy, systems, and execution that drive real growth.",
       "see_work": "See the work",
-      "motto_en": "Try one more time",
+      "motto": "حاول كمان مرة",
       "photo_alt": "Portrait of Abdullah Basyoni",
       "work_title": "Work I'm proud of",
       "work_lead": "36 brands across five markets. Each book on the shelf below is one case: the problem, what I did, and what changed.",
       "shelf_word": "Casebook",
       "shelf_label": "Case studies shelf. Use the left and right arrow keys to move between cases and Enter to open one.",
-      "hint": "Move across the row to lift a book. Click one to open the case.",
+      "hint": "Drag, scroll, or click any spine on the shelf. Click the front cover to open the case.",
       "open_case": "Open case",
       "prev": "Previous case",
       "next": "Next case",
@@ -1534,7 +1640,7 @@
       "svc_title": "What can I actually do?",
       "svc_lead": "It comes down to three things: communication, strategy, and execution. Here's what I offer, what I know well, what I'm developing right now, and the tools I use.",
       "brands_title": "Brands I've worked with",
-      "contact_title": "Let's move your brand from chaos to clarity.",
+      "contact_title": "Let's turn your business challenges into clear steps.",
       "contact_sub": "Whether you're starting, scaling, or lost in the market, there's always a way. Because we should always try one more time.",
       "wa_btn": "Message on WhatsApp",
       "mail_btn": "Send an email",
@@ -1542,7 +1648,7 @@
       "wa_l": "WhatsApp",
       "in_l": "LinkedIn",
       "loc_l": "Based in",
-      "loc": "Alexandria, Egypt",
+      "loc": "Egypt",
       "copy": "Copy",
       "copied": "Copied",
       "footer": "© 2026 Abdullah Basyoni",
@@ -1564,7 +1670,17 @@
       "c_duration": "Duration",
       "c_sub": "Projects inside this account",
       "c_cta": "Want results like these for your brand?",
-      "of": "of"
+      "of": "of",
+      "nav_method": "Method",
+      "chain_label": "The order I work in",
+      "method_eyebrow": "HOW I WORK · SYSTEM THINKING",
+      "method_title": "I start from the business goal, not the post.",
+      "method_lead": "Content is a business tool with a goal and a measurement. Every project moves through the same five questions, in this order.",
+      "seen_in": "Seen in",
+      "record_label": "LATEST IMPACT",
+      "handle": "@abdullahbasyoni",
+      "footer_tag": "DARK EDITORIAL × GTM SYSTEMS",
+      "wa_float": "Chat on WhatsApp"
     },
     "ar": {
       "skip": "انتقل إلى المحتوى",
@@ -1579,15 +1695,15 @@
       "nav_contact": "تواصل",
       "talk": "لنتحدث",
       "lang_btn": "English",
-      "line": "من التشتت إلى الوضوح.",
+      "line": "استراتيجية، أنظمة، وتنفيذ عملي يحقق نتائج.",
       "see_work": "استعرض أعمالي",
-      "motto_en": "Try one more time",
+      "motto": "حاول كمان مرة",
       "photo_alt": "صورة عبدالله بسيوني",
       "work_title": "أعمال أعتز بها",
       "work_lead": "36 علامة تجارية في خمسة أسواق. كل كتاب على الرف بالأسفل دراسة حالة: المشكلة، وما قمت به، وما الذي تغيّر.",
       "shelf_word": "دفتر الأعمال",
       "shelf_label": "رف دراسات الحالة. استخدم الأسهم للتنقل بين الحالات وزر الإدخال لفتح الحالة.",
-      "hint": "حرّك المؤشر على الصف ليرتفع الكتاب، واضغط عليه لفتح الحالة.",
+      "hint": "اسحب الرف أو اضغط على أي كتاب جانبي، واضغط على الغلاف النشط لفتح الدراسة.",
       "open_case": "افتح الحالة",
       "prev": "الحالة السابقة",
       "next": "الحالة التالية",
@@ -1609,7 +1725,7 @@
       "wa_l": "واتساب",
       "in_l": "لينكدإن",
       "loc_l": "موقعي",
-      "loc": "الإسكندرية، مصر",
+      "loc": "مصر",
       "copy": "نسخ",
       "copied": "تم النسخ",
       "footer": "© 2026 عبدالله بسيوني",
@@ -1631,7 +1747,17 @@
       "c_duration": "المدة",
       "c_sub": "مشروعات داخل هذا الحساب",
       "c_cta": "هل تبحث عن نتائج مشابهة لعلامتك؟",
-      "of": "من"
+      "of": "من",
+      "nav_method": "المنهجية",
+      "chain_label": "الترتيب الذي أعمل به",
+      "method_eyebrow": "كيف أعمل · تفكير الأنظمة",
+      "method_title": "أبدأ من هدف البيزنس، لا من البوست.",
+      "method_lead": "المحتوى أداة بيزنس لها هدف ومقياس. كل مشروع يمر بنفس الأسئلة الخمسة، وبهذا الترتيب.",
+      "seen_in": "يظهر في",
+      "record_label": "أحدث أثر",
+      "handle": "@abdullahbasyoni",
+      "footer_tag": "DARK EDITORIAL × GTM SYSTEMS",
+      "wa_float": "تواصل عبر واتساب"
     }
   },
   "FILTERS": [
@@ -1669,5 +1795,86 @@
     "instagram": "https://www.instagram.com/abdullah.basyoni/",
     "facebook": "https://www.facebook.com/AbdullahBasyoni/",
     "tiktok": "https://www.tiktok.com/@abdullah.basyoni"
-  }
+  },
+  "BRAND_LOGOS": {
+    "Mantorose": "assets/brands/mantorose.png",
+    "A_ONE": "assets/brands/aone.png",
+    "Sitdown": "assets/brands/sitdown.png",
+    "Karam Inn": "assets/brands/karaminn.png",
+    "Broasted Karam": "assets/brands/broasted.png",
+    "KIIN": "assets/brands/kiin.png",
+    "Takyt Ons": "assets/brands/takyt.png",
+    "MonaCool": "assets/brands/monacool.png",
+    "Al-Manara": "assets/brands/almanara.png",
+    "Qumra": "assets/brands/qumra.png",
+    "Al-Mustashar": "assets/brands/almustashar.png",
+    "Aku Shawerma": "assets/brands/akushawerma.png",
+    "Black Mushroom": "assets/brands/blackmushroom.png",
+    "Gulf Telecom": "assets/brands/gulftelecom.png"
+  },
+  "POSTS": [
+    {
+      "id": "post-01",
+      "slug": "start-from-business-goal-not-the-post",
+      "title_en": "Why Most Content Plans Fail Before the First Post Is Written",
+      "title_ar": "لماذا تفشل أغلب خطط المحتوى قبل كتابة أول بوست؟",
+      "excerpt_en": "Posting consistently doesn't fix a broken message. Here is the 6-step order I use to connect content directly to business revenue.",
+      "excerpt_ar": "الاستمرارية في النشر لا تُصلح رسالة غير واضحة. إليك الترتيب العملي الذي أعتمد عليه لربط المحتوى بأهداف البيزنس والمبيعات مباشرة.",
+      "cover": "assets/work/karaminn/karaminn-calendar.jpg",
+      "tags": ["Strategy", "Content Systems"],
+      "status": "published",
+      "published_at": "2026-12-20",
+      "meta_title_en": "",
+      "meta_title_ar": "",
+      "meta_desc_en": "",
+      "meta_desc_ar": "",
+      "og_image": "",
+      "canonical": "",
+      "noindex": false,
+      "body_en": "## The Trap of Starting With Formats\n\nMost teams start a new month by asking: *How many reels do we need? What should we post on Tuesday?*\n\nThat puts execution ahead of direction. When the business objective and positioning are unclear, even high-production content turns into expensive noise.\n\n## The Order That Actually Works\n\nBefore opening a content calendar, lock five decisions in sequence:\n\n- **Business goal:** What commercial outcome matters this quarter—leads, demos, repeat orders, or brand trust?\n- **Market reality:** What are competitors already saying, and where is the whitespace?\n- **Audience tension:** What specific problem is your buyer trying to solve right now?\n- **Positioning & message:** Why should they pick you instead of doing nothing?\n- **Content system:** Only now do formats, hooks, and posting frequency make sense.\n\n> Content is not an art project. It is a business asset with a clear job and a measurable outcome.\n\n## How to Audit Your Current Plan in 10 Minutes\n\nPick your last 10 posts and ask one brutal question for each: *If a buyer sees only this post, do they understand what we solve and what to do next?*\n\nIf more than half fail that test, stop increasing volume—fix the positioning layer first.",
+      "body_ar": "## فخ البداية من شكل البوست\n\nأغلب الفرق بتبدأ الشهر الجديد بسؤال واحد: *هننزل كام ريلز؟ وهنكتب إيه يوم التلات؟*\n\nالمشكلة إن السؤال ده بيحط التنفيذ قبل الاتجاه. ولما هدف البيزنس والتموضع يكونوا مش واضحين، حتى المحتوى المصوّر بأعلى جودة بيتحول لضوضاء مكلفة بدون عائد.\n\n## الترتيب العملي الذي يصنع فرقًا حقيقيًا\n\nقبل ما تفتح ملف تقويم المحتوى (Content Calendar)، لازم تحسم 5 قرارات بالترتيب:\n\n- **هدف البيزنس:** إيه النتيجة التجارية المطلوبة الربع ده—مبيعات مباشرة، عملاء محتملين، ولا بناء ثقة في سوق جديد؟\n- **واقع السوق:** المنافسين بيقولوا إيه بالفعل، وفين المساحة الفاضية اللي تقدر تتميز فيها؟\n- **تحدي العميل:** إيه المشكلة الحقيقية اللي العميل بيدوّر لها على حل دلوقتي؟\n- **التموضع والرسالة:** ليه يختارك إنت تحديدًا بدل أي بديل تاني؟\n- **نظام المحتوى:** هنا فقط بنحدد شكل البوستات، الهوك، وجدول النشر.\n\n> المحتوى ليس مجرد نشاط فني؛ بل أداة بيزنس لها وظيفة واضحة ومقياس نجاح حقيقي.\n\n## اختبار سريع لخطتك الحالية في 10 دقائق\n\nافتح آخر 10 بوستات نزّلتهم واسأل سؤالًا واحدًا صريحًا لكل بوست: *لو عميل محتمل شاف البوست ده لوحده، هيفهم إحنا بنحل له إيه وإيه الخطوة الجاية؟*\n\nلو أكتر من نص البوستات فشلت في الاختبار ده، الحل مش إنك تزوّد عدد البوستات—الحل إنك تصلّح طبقة التموضع والرسالة أولًا."
+    },
+    {
+      "id": "post-02",
+      "slug": "how-to-build-a-repeatable-content-calendar",
+      "title_en": "Building a Repeatable Monthly Content System Without Burnout",
+      "title_ar": "كيف تبني نظام محتوى شهري متكرر بدون ضغط أو عشوائية؟",
+      "excerpt_en": "A practical breakdown of content pillars, batching workflows, and performance reviews that keep teams consistent across MENA markets.",
+      "excerpt_ar": "دليل عملي لبناء ركائز المحتوى، تنظيم مسار العمل بين الفرق، ومراجعة الأداء شهريًا للحفاظ على جودة ثابتة بدون إرهاق.",
+      "cover": "assets/work/takyt/g6.jpg",
+      "tags": ["Content Systems", "Operations"],
+      "status": "published",
+      "published_at": "2026-12-12",
+      "meta_title_en": "",
+      "meta_title_ar": "",
+      "meta_desc_en": "",
+      "meta_desc_ar": "",
+      "og_image": "",
+      "canonical": "",
+      "noindex": false,
+      "body_en": "## Consistency Is an Operations Problem\n\nTeams rarely fail at content because they lack creativity. They fail because every single post is treated like a brand-new emergency.\n\n## Three Pillars Are Enough\n\nInstead of 12 scattered topics, anchor your month around three clear pillars:\n\n1. **Authority & Education:** Teach your buyer how to think about their problem.\n2. **Proof & Case Work:** Show real work, real numbers, and behind-the-scenes decisions.\n3. **Offer & Conversion:** Make it effortless to understand how to work with you.\n\n### Close the Loop Every 30 Days\n\nAt the end of every month, keep the top 20% of hooks and topics, refine the middle, and drop what did not move a real metric.",
+      "body_ar": "## الاستمرارية مشكلة تشغيل، وليست مشكلة إبداع\n\nالفرق نادرًا ما تفشل في المحتوى بسبب نقص الأفكار. الفشل بيحصل لما كل بوست بيتعامل معاه كأنه «طوارئ جديدة» من الصفر.\n\n## 3 ركائز واضحة تكفي لشهر كامل\n\nبدل التشتت بين 12 موضوعًا مختلفًا، ابني شهرك حول 3 ركائز أساسية:\n\n1. **الخبرة والتعليم:** ساعد عميلك يفهم مشكلته ويقيّم الحلول بشكل أذكى.\n2. **الإثبات والنتائج:** اعرض شغلًا حقيقيًا وأرقامًا واضحة وكواليس القرارات.\n3. **العرض والتحويل:** اجعل خطوة التواصل أو الشراء واضحة ومباشرة بدون تعقيد.\n\n### أغلق الدائرة كل 30 يومًا\n\nفي نهاية كل شهر، احتفظ بأقوى 20% من الزوايا والهوكات، طوّر المتوسط، وتخلّص من أي محتوى لم يحرّك مؤشرًا حقيقيًا."
+    },
+    {
+      "id": "post-03",
+      "slug": "metrics-that-actually-matter-for-brands",
+      "title_en": "Vanity Metrics vs. Business Signals: What to Track Monthly",
+      "title_ar": "الأرقام الوهمية مقابل مؤشرات البيزنس: ماذا تقيس شهريًا؟",
+      "excerpt_en": "Reach feels good in a report, but saves, qualified DMs, and conversion paths tell you whether your marketing is actually working.",
+      "excerpt_ar": "المشاهدات العالية شكلها جميل في التقارير، لكن الحفظ والرسائل المؤهلة ومسار التحويل هي اللي بتقولك التسويق شغال فعلًا ولا لأ.",
+      "cover": "assets/work/broasted/broasted-night.jpg",
+      "tags": ["Performance", "Strategy"],
+      "status": "published",
+      "published_at": "2026-12-03",
+      "meta_title_en": "",
+      "meta_title_ar": "",
+      "meta_desc_en": "",
+      "meta_desc_ar": "",
+      "og_image": "",
+      "canonical": "",
+      "noindex": false,
+      "body_en": "## Why High Reach Can Still Mean Zero Growth\n\nA viral video that attracts the wrong audience inflates your reach while leaving your sales pipeline completely flat.\n\n## Track Signals Across Three Layers\n\n- **Attention:** Hook retention in the first 3 seconds.\n- **Intent:** Saves, shares, profile clicks, and link clicks.\n- **Business:** Qualified inquiries, booked calls, and revenue attributed to campaigns.\n\n> Measure what moves the business forward—not what merely looks impressive on a slide.",
+      "body_ar": "## لماذا قد تعني المشاهدات العالية صفر نمو؟\n\nفيديو واحد واسع الانتشار يجذب جمهورًا غير مستهدف قد يرفع أرقام الوصول بشكل ضخم، بينما تظل المبيعات والاستفسارات الجادة كما هي دون أي حركة.\n\n## قِس الأداء عبر 3 طبقات واضحة\n\n- **الانتباه:** نسبة الاحتفاظ بالمشاهد في أول 3 ثوانٍ.\n- **النية والاهتمام:** مرات الحفظ، المشاركات، وزيارات الملف الشخصي والروابط.\n- **أثر البيزنس:** الاستفسارات المؤهلة، المكالمات، والمبيعات المرتبطة بالحملات.\n\n> قِس ما يحرّك البيزنس فعلًا—لا ما يبدو جميلًا فقط داخل عرض تقديمي."
+    }
+  ]
 }
