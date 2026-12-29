@@ -29,6 +29,12 @@ jobs:
           else
             echo "islambadran=false" >> "$GITHUB_OUTPUT"
           fi
+          if [ "${{ github.event_name }}" != push ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null \
+             || git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qE '^(deploy/ghawth/|\.github/workflows/deploy\.yml$)'; then
+            echo "ghawth=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ghawth=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Set up SSH
         run: |
           mkdir -p ~/.ssh
@@ -58,9 +64,20 @@ jobs:
         run: |
           scp deploy/islambadran/install.sh root@"$HOST":/usr/local/sbin/islambadran-install
           ssh root@"$HOST" "chmod 755 /usr/local/sbin/islambadran-install && /usr/local/sbin/islambadran-install islambadran.dev"
+      - name: Deploy Ghawth Al-Lahfan (third site on the same server)
+        if: steps.changes.outputs.ghawth == 'true'
+        timeout-minutes: 30
+        env:
+          GHAWTH_PW: ${{ secrets.GHAWTH_ADMIN_PASSWORD }}
+        run: |
+          D=$(tr -d '[:space:]' < deploy/ghawth/DOMAIN); E=$(tr -d '[:space:]' < deploy/ghawth/ADMIN_EMAIL)
+          scp deploy/ghawth/install.sh root@"$HOST":/usr/local/sbin/ghawth-install
+          printf '%s\n' "$GHAWTH_PW" | ssh root@"$HOST" "chmod 755 /usr/local/sbin/ghawth-install && /usr/local/sbin/ghawth-install '$D' '$E'"
       - name: Smoke test
         run: |
           D=$(tr -d '[:space:]' < deploy/DOMAIN)
           if [ -n "$D" ]; then curl -fsSI --resolve "$D:443:$HOST" "https://$D/" | head -1
           else curl -fsSI "http://$HOST/" | head -1; fi
           curl -fsSI --resolve "islambadran.dev:443:$HOST" https://islambadran.dev/ | head -1 || true
+          G=$(tr -d '[:space:]' < deploy/ghawth/DOMAIN)
+          [ -z "$G" ] || curl -fsSI --resolve "$G:443:$HOST" "https://$G/" | head -1 || true
