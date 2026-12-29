@@ -61,7 +61,7 @@
         "adapting continuously"
       ],
       "chips_ar": [
-        "فهم الناس",
+        "فهم",
         "تحليل السلوك",
         "تحديد الاتجاه",
         "اختبار الأفكار",
@@ -1821,7 +1821,10 @@
       "excerpt_en": "Posting consistently doesn't fix a broken message. Here is the 6-step order I use to connect content directly to business revenue.",
       "excerpt_ar": "الاستمرارية في النشر لا تُصلح رسالة غير واضحة. إليك الترتيب العملي الذي أعتمد عليه لربط المحتوى بأهداف البيزنس والمبيعات مباشرة.",
       "cover": "assets/work/karaminn/karaminn-calendar.jpg",
-      "tags": ["Strategy", "Content Systems"],
+      "tags": [
+        "Strategy",
+        "Content Systems"
+      ],
       "status": "published",
       "published_at": "2026-12-20",
       "meta_title_en": "",
@@ -1842,7 +1845,10 @@
       "excerpt_en": "A practical breakdown of content pillars, batching workflows, and performance reviews that keep teams consistent across MENA markets.",
       "excerpt_ar": "دليل عملي لبناء ركائز المحتوى، تنظيم مسار العمل بين الفرق، ومراجعة الأداء شهريًا للحفاظ على جودة ثابتة بدون إرهاق.",
       "cover": "assets/work/takyt/g6.jpg",
-      "tags": ["Content Systems", "Operations"],
+      "tags": [
+        "Content Systems",
+        "Operations"
+      ],
       "status": "published",
       "published_at": "2026-12-12",
       "meta_title_en": "",
@@ -1863,7 +1869,10 @@
       "excerpt_en": "Reach feels good in a report, but saves, qualified DMs, and conversion paths tell you whether your marketing is actually working.",
       "excerpt_ar": "المشاهدات العالية شكلها جميل في التقارير، لكن الحفظ والرسائل المؤهلة ومسار التحويل هي اللي بتقولك التسويق شغال فعلًا ولا لأ.",
       "cover": "assets/work/broasted/broasted-night.jpg",
-      "tags": ["Performance", "Strategy"],
+      "tags": [
+        "Performance",
+        "Strategy"
+      ],
       "status": "published",
       "published_at": "2026-12-03",
       "meta_title_en": "",
