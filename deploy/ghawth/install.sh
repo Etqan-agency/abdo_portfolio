@@ -2,12 +2,13 @@
 # Installs / updates Ghawth Al-Lahfan (github.com/islam302/ghawth-ellahfan, a
 # private repo) on this server: Docker stack (Astro app + Postgres + nightly
 # backups) on 127.0.0.1:4321, behind the host's Caddy for HTTPS. Idempotent.
-# Run as root:   install.sh [DOMAIN] [ADMIN_EMAIL]   (admin password on stdin, optional)
+# Run as root:   install.sh [DOMAIN] [ADMIN_EMAIL] [ADMIN_HASH]   (or the admin password on stdin)
 # Without a domain it only prepares the deploy key and the checkout.
 set -euo pipefail
 
 DOMAIN="${1:-}"
 ADMIN_EMAIL="${2:-}"
+ADMIN_HASH="${3:-}"   # app-format scrypt hash; the plain password never reaches the server
 ADMIN_PW=""
 [ -t 0 ] || IFS= read -r ADMIN_PW || true
 REPO=git@github.com:islam302/ghawth-ellahfan.git
@@ -79,6 +80,20 @@ if [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PW" ]; then
   if [ "$(cat "$BASE/.admin-sum" 2>/dev/null)" != "$SUM" ]; then
     $DC run --rm -T app npx tsx scripts/create-admin.ts --email "$ADMIN_EMAIL" --password "$ADMIN_PW" --role super_admin
     install -m 600 /dev/null "$BASE/.admin-sum"; echo "$SUM" > "$BASE/.admin-sum"
+  else echo "ghawth: admin $ADMIN_EMAIL unchanged."; fi
+fi
+
+if [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_HASH" ]; then
+  SUM=$(printf '%s\n%s' "$ADMIN_EMAIL" "$ADMIN_HASH" | sha256sum | cut -d' ' -f1)
+  if [ "$(cat "$BASE/.admin-hash-sum" 2>/dev/null)" != "$SUM" ]; then
+    # Create the account (and its super_admin role) with a throwaway password, then store the given hash
+    $DC run --rm -T app npx tsx scripts/create-admin.ts --email "$ADMIN_EMAIL" --password "tmp$(openssl rand -hex 16)" --role super_admin
+    $DC exec -T postgres psql -q -U ghawth -d ghawth -v ON_ERROR_STOP=1 -v h="$ADMIN_HASH" -v e="$ADMIN_EMAIL" <<'SQL'
+UPDATE accounts SET password = :'h'
+ WHERE provider_id = 'credential' AND user_id = (SELECT id FROM users WHERE email = lower(:'e'));
+SQL
+    install -m 600 /dev/null "$BASE/.admin-hash-sum"; echo "$SUM" > "$BASE/.admin-hash-sum"
+    echo "ghawth: admin $ADMIN_EMAIL set."
   else echo "ghawth: admin $ADMIN_EMAIL unchanged."; fi
 fi
 

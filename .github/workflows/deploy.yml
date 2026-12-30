@@ -70,9 +70,9 @@ jobs:
         env:
           GHAWTH_PW: ${{ secrets.GHAWTH_ADMIN_PASSWORD }}
         run: |
-          D=$(tr -d '[:space:]' < deploy/ghawth/DOMAIN); E=$(tr -d '[:space:]' < deploy/ghawth/ADMIN_EMAIL)
+          D=$(tr -d '[:space:]' < deploy/ghawth/DOMAIN); E=$(tr -d '[:space:]' < deploy/ghawth/ADMIN_EMAIL); H=$(tr -d '[:space:]' < deploy/ghawth/ADMIN_HASH)
           scp deploy/ghawth/install.sh root@"$HOST":/usr/local/sbin/ghawth-install
-          printf '%s\n' "$GHAWTH_PW" | ssh root@"$HOST" "chmod 755 /usr/local/sbin/ghawth-install && /usr/local/sbin/ghawth-install '$D' '$E'"
+          printf '%s\n' "$GHAWTH_PW" | ssh root@"$HOST" "chmod 755 /usr/local/sbin/ghawth-install && /usr/local/sbin/ghawth-install '$D' '$E' '$H'"
       - name: Smoke test
         run: |
           D=$(tr -d '[:space:]' < deploy/DOMAIN)
