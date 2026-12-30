@@ -104,3 +104,41 @@ if [ $changed = 1 ] || ! systemctl is-active -q portfolio-dashboard; then system
 sleep 1
 systemctl is-active -q portfolio-dashboard && echo "Dashboard API running." || { journalctl -u portfolio-dashboard -n 30 --no-pager; exit 1; }
 grep -q '^ADMIN_PASSWORD_HASH=.\+' "$ENVF" || echo "::warning::No dashboard login yet. Run on the server: portfolio-dashboard-passwd <username>"
+
+# Search-engine pages (Arabic "/", English "/en/", one page per article, sitemap).
+# Built here because this runs on every deploy, right after the site is synced.
+# A daily timer rebuilds so scheduled articles appear on their date.
+# A failure only warns: the site as synced keeps working.
+seo_pages(){
+  local web=/var/www/portfolio app=/opt/portfolio-seo
+  # keep pristine copies of the freshly synced sources, outside the web root
+  if [ -f "$web/scripts/build-seo.mjs" ] && ! grep -q 'data-pagelang=' "$web/index.html"; then
+    mkdir -p "$app/src"
+    cp "$web/index.html" "$web/blog.html" "$web/content.json" "$app/src/"
+    cp "$web/scripts/build-seo.mjs" "$app/"
+    rm -rf "$web/scripts"
+    chmod -R a+rX "$app"
+  fi
+  [ -f "$app/build-seo.mjs" ] || return 0
+  local run="$(command -v node) $app/build-seo.mjs --src $app/src --out $web"
+  cat > /etc/systemd/system/portfolio-seo.service <<UNIT
+[Unit]
+Description=Build the portfolio's search-engine pages
+[Service]
+Type=oneshot
+User=deploy
+ExecStart=$run
+UNIT
+  cat > /etc/systemd/system/portfolio-seo.timer <<UNIT
+[Unit]
+Description=Daily rebuild (publishes scheduled articles)
+[Timer]
+OnCalendar=*-*-* 00:05:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target
+UNIT
+  systemctl daemon-reload && systemctl enable -q --now portfolio-seo.timer &&
+    systemctl start portfolio-seo.service && journalctl -u portfolio-seo -n 8 --no-pager
+}
+seo_pages || echo "::warning::SEO pages were not built; see: journalctl -u portfolio-seo"
